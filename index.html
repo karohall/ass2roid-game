@@ -222,7 +222,7 @@
   body.shiftOn .recipe:not([data-reveal="recipe_jizz"]):not([data-reveal="recipe_candy"]) .name b { color:transparent; background:radial-gradient(70% 140% at 45% 55%, #f4f6f8, #b9bec3 70%, #8b9095); -webkit-background-clip:text; background-clip:text; }
   .recipe .rt .sw, #ingredients .sw { width:20px; height:20px; font-size:11px; }   /* the tiles big enough to read (2026-11-26) */
   .recipe .rt { display:flex !important; gap:14px; margin-top:7px; } .recipe .rt .ri { display:inline-flex; align-items:center; gap:5px; } .recipe .rt .ri b { all:unset; font:700 14px/1 var(--f-title); color:var(--dim); }
-  .recipe { border-top:0 !important; padding-top:4px !important; margin-bottom:12px !important; }
+  .recipe { border-top:0; padding-top:4px !important; margin-bottom:12px !important; }
   .ph kbd.k { margin-right:8px; vertical-align:1px; }   /* a recipe still to find: its key before the ? ? ? */
   .recipe[data-reveal="recipe_jizz"] .name b { color:var(--jizz); } .recipe[data-reveal="recipe_candy"] .name b { color:var(--candy); }
   .recipe .name br { display:none; } .recipe .name > * { display:block; }   /* name, what it does and the recipe: each its own paragraph, so text-wrap:pretty keeps every last line from being an orphan */
@@ -239,7 +239,7 @@
   .hplate i { width:7px; height:7px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #4a5056, #15171a); box-shadow:0 0 0 1px #08090a; }
   body.shiftOn .hplate i { background:radial-gradient(circle at 35% 30%, #d9fbff, var(--fluo) 60%); box-shadow:0 0 0 1px #08090a, 0 0 6px var(--fluo); }
   #hintWrap:has(#hint:empty) .hplate { opacity:.35; }   /* a ghost with the empty hint */
-  #row2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch; } #row2 > .box { margin:0 !important; }
+  #row2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch; } #row2 > .box { margin:0; }
   #effects { display:grid; grid-template-columns:1fr 1fr 1fr; column-gap:16px; align-content:start; min-height:24px; margin-top:8px; }   /* Active: each drink a row like the Rover panel's, its name printed, its time in a readout; two side by side, room for two rows so nothing below moves (2026-11-26) */
   #effects .inst { grid-template-columns:1fr 84px; }   /* three side by side: one row for the usual three (2026-11-26, to fit 1080p at 100%) */ #effects .inst .win { grid-column:2; height:24px; }
   #effects .inst .win small { font:500 12px var(--f-small); color:var(--dim); margin-left:4px; text-shadow:none; text-transform:uppercase; letter-spacing:.06em; }
@@ -326,10 +326,10 @@
   #start .ver { margin-bottom:30px; font-size:13px; } #start #goGlow { margin-top:30px; }   /* one block: the name, the list, the key (2026-11-26) */   /* the logo up, the start button down: room to read the steps between (2026-11-24) */
   .overlay button { width:auto; text-align:center; }
   .overlay .choice { width:100%; max-width:360px; text-align:left; padding:10px 12px; font:500 13px/1.4 var(--f-text); letter-spacing:0; text-transform:none; }
-  .go { display:inline-flex; align-items:center; justify-content:center; gap:12px; height:50px; min-width:220px; padding:0 34px !important; font:700 13px/1 var(--f-small) !important; letter-spacing:.2em; box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -4px 0 rgba(0,0,0,.28) !important; transition:transform .06s, box-shadow .06s; color:var(--bg) !important; background:var(--fluo) !important; filter:drop-shadow(0 0 8px rgba(var(--fluo-rgb),.35)); }
-  .go::before { background:transparent !important; }
-  .go { color:rgba(var(--fluo-rgb),.92) !important; text-shadow:0 0 7px rgba(var(--fluo-rgb),.6); --led:var(--fluo-rgb); filter:none !important; clip-path:none !important; border-radius:12px; position:relative;   /* a rubber key: matte, softly domed, the legend glowing through (2026-11-24) */
-        background:radial-gradient(120% 100% at 50% 20%, #34383c, #1f2225 75%) !important; box-shadow:0 0 0 1px #070809, 0 3px 0 #08090a, 0 5px 10px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.1) !important; transition:transform .06s, box-shadow .06s; }
+  .go { display:inline-flex; align-items:center; justify-content:center; gap:12px; height:50px; min-width:220px; padding:0 34px; font:700 13px/1 var(--f-small) !important; letter-spacing:.2em; box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -4px 0 rgba(0,0,0,.28); transition:transform .06s, box-shadow .06s; color:var(--bg) !important; background:var(--fluo); filter:drop-shadow(0 0 8px rgba(var(--fluo-rgb),.35)); }
+  .go::before { background:transparent; }
+  .go { color:rgba(var(--fluo-rgb),.92) !important; text-shadow:0 0 7px rgba(var(--fluo-rgb),.6); --led:var(--fluo-rgb); filter:none; clip-path:none; border-radius:12px; position:relative;   /* a rubber key: matte, softly domed, the legend glowing through (2026-11-24) */
+        background:radial-gradient(120% 100% at 50% 20%, #34383c, #1f2225 75%); box-shadow:0 0 0 1px #070809, 0 3px 0 #08090a, 0 5px 10px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.1); transition:transform .06s, box-shadow .06s; }
   .go::after { content:''; position:absolute; top:9px; right:11px; width:6px; height:6px; border-radius:50%; background:rgb(var(--led)); box-shadow:0 0 6px rgb(var(--led)); }   /* its LED: on */
   .go:active { transform:translateY(2px); box-shadow:0 0 0 1px #070809, 0 1px 0 #08090a, 0 2px 4px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06) !important; }   /* it goes down */
   /* Begin shift: amber, the guide's colour: the very first step, glowing in the guide's rhythm (2026-11-17). The other screens' ways on stay fluo. */
@@ -346,14 +346,14 @@
   @keyframes plfill { to { clip-path:inset(0 0 0 0); } }
   @media (prefers-reduced-motion: reduce) { .go.pl { --buf:.15s; } }
   .go.pl:active { transform:translateY(1px); } .go.pl:hover .face i:first-child { filter:brightness(1.15); }
-  .go.pl { padding:4px !important; height:auto !important; min-width:0 !important; border-radius:0 !important; text-shadow:none !important; filter:none !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px #08090a, 0 3px 0 #08090a, 0 6px 14px rgba(0,0,0,.45) !important; clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px) !important; }
-  .go.pl + .gokey, #goGlow:has(.go.pl) + .gokey { display:none !important; }   /* the key is on the key */
-  #goGlow:has(.go.pl) { animation:goglow 1.8s ease-in-out infinite !important; } #goGlow:has(.go.pl.buffering) { animation:none !important; }   /* Begin shift breathes until pressed (2026-11-26, the user) */
+  .go.pl { padding:4px !important; height:auto; min-width:0; border-radius:0; text-shadow:none !important; filter:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px #08090a, 0 3px 0 #08090a, 0 6px 14px rgba(0,0,0,.45); clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px) !important; }
+  .go.pl + .gokey, #goGlow:has(.go.pl) + .gokey { display:none; }   /* the key is on the key */
+  #goGlow:has(.go.pl) { animation:goglow 1.8s ease-in-out infinite; } #goGlow:has(.go.pl.buffering) { animation:none !important; }   /* Begin shift breathes until pressed (2026-11-26, the user) */
   #go.go.pl:not(.buffering) .face i:first-child { animation:plbreathe 1.8s ease-in-out infinite; } @keyframes plbreathe { 50% { background:rgba(255,180,60,.26); text-shadow:0 0 12px rgba(255,180,60,.9); } }
   @media (prefers-reduced-motion: reduce) { #goGlow:has(.go.pl), #go.go.pl .face i:first-child { animation:none !important; } }
   #go.go { color:rgba(255,180,60,.92) !important; text-shadow:0 0 7px rgba(255,180,60,.6); --led:255,180,60; }
-  #goGlow { display:inline-flex; animation:goglow 1.8s ease-in-out infinite; } #go.go::before { background:transparent !important; } 
+  #goGlow { display:inline-flex; animation:goglow 1.8s ease-in-out infinite; } #go.go::before { background:transparent; } 
   @keyframes goglow { 0%, 100% { filter:drop-shadow(0 0 3px rgba(255,180,60,.3)); } 50% { filter:drop-shadow(0 0 14px rgba(255,180,60,.95)) drop-shadow(0 0 4px rgba(255,180,60,.8)); } }
   @media (prefers-reduced-motion: reduce) { #goGlow { animation:none; filter:drop-shadow(0 0 8px rgba(255,180,60,.6)); } }
 
@@ -379,9 +379,9 @@
   #start .keys { gap:12px 16px; font:400 15px/1.4 var(--f-text); }   /* the start screen read at a real size (2026-11-26: "way too tiny") */
   #start .keys kbd.k { min-width:30px; height:30px; padding:0 9px; font-size:13px; } #start .keys kbd.k.ar { width:30px; padding:0; } #start .keys kbd.k.ar svg { width:14px; height:14px; }
   #start .keys .steps { margin:0; padding:0; list-style:none; counter-reset:s; } #start .keys .steps li { counter-increment:s; } #start .keys .steps li::before { content:counter(s) '. '; color:var(--faint); }
-  #start .keys .cel { align-self:start; } #start .keys .lamp path { animation:celampsoft 2.6s ease-in-out infinite !important; }   /* on, breathing softly: Begin shift is the call (2026-11-26) */
+  #start .keys .cel { align-self:start; } #start .keys .lamp path { animation:celampsoft 2.6s ease-in-out infinite; }   /* on, breathing softly: Begin shift is the call (2026-11-26) */
   @keyframes celampsoft { 0%, 100% { fill:#ffc35e; } 50% { fill:#b9822f; } }
-  @media (prefers-reduced-motion: reduce) { #start .keys .lamp path { animation:none !important; fill:#ffc35e; } }   /* the start screen's key list: the large size */
+  @media (prefers-reduced-motion: reduce) { #start .keys .lamp path { animation:none; fill:#ffc35e; } }   /* the start screen's key list: the large size */
   /* Rows: key and value, numbers in Chakra Petch. */
   .kv { width:100%; max-width:320px; margin:0; }
   .kv div { display:grid; grid-template-columns:1fr auto; align-items:baseline; padding:6px 0; border-top:1px solid var(--line); text-align:left; }
@@ -530,45 +530,45 @@
                background:repeating-linear-gradient(90deg, var(--fluo) 0 9px, transparent 9px 12px); }
   /* ── Sleek pass (2026-11-27, the user: "sleek and elegant"). Thin edges; depth only where something is truly raised or sunken. ── */
   .box { padding:10px 14px 12px; }
-  .box h3, #camTab h3, #dosage .dzplate, .hplate { background:none !important; box-shadow:none !important; clip-path:none !important; padding:2px 0 !important; color:#8b9196 !important; font-weight:500 !important; letter-spacing:.24em !important; }
+  .box h3, #camTab h3, #dosage .dzplate, .hplate { background:none; box-shadow:none; clip-path:none; padding:2px 0; color:#8b9196; font-weight:500; letter-spacing:.24em; }
   .box h3::before, #camTab h3::before, #dosage .dzplate::before, .hplate i { width:5px !important; height:5px !important; box-shadow:none !important; }
   body.shiftOn .box h3::before, body.shiftOn #camTab h3::before, body.shiftOn #dosage .dzplate::before, body.shiftOn .hplate i { box-shadow:0 0 4px var(--fluo) !important; }
-  #log, #cardDetail, #ingredients, #recipes { background:none !important; box-shadow:none !important; }
-  .recipe { border-top:0 !important; padding-top:0 !important; margin:0 !important; } #recipes { row-gap:14px; } #recipes .ph.on { margin:0; }   /* rows parted by even space, no lines: both columns start level (2026-11-27: uneven) */
+  #log, #cardDetail, #ingredients, #recipes { background:none; box-shadow:none; }
+  .recipe { border-top:0; padding-top:0 !important; margin:0 !important; } #recipes { row-gap:14px; } #recipes .ph.on { margin:0; }   /* rows parted by even space, no lines: both columns start level (2026-11-27: uneven) */
   .recipe button.key, #pauseBtn, .rks, .go.pl { background:#1c1f22 !important; box-shadow:0 0 0 1px rgba(255,255,255,.09) !important; }
   .key .face, #pauseBtn .face, .rks .face, .go.pl .face { background:#0b0c0e !important; box-shadow:none !important; }
   .key .face i, button.rk { background:#121417 !important; }
-  .key.ready { box-shadow:0 0 0 1px rgba(255,255,255,.09) !important; } .key.ready .face i:last-child { box-shadow:none !important; background:var(--fluo) !important; }
+  .key.ready { box-shadow:0 0 0 1px rgba(255,255,255,.09); } .key.ready .face i:last-child { box-shadow:none; background:var(--fluo) !important; }
   .recipe button.key kbd.k, .rks kbd.k { background:#2a2e32 !important; box-shadow:none !important; color:#d9dde0 !important; }
-  .inst .win, #effects .inst .win { background:#0b0c0e !important; box-shadow:none !important; }
+  .inst .win, #effects .inst .win { background:#0b0c0e; box-shadow:none; }
   .rlamps span { box-shadow:0 0 0 1px rgba(255,255,255,.06) !important; }
-  .placard { background:none !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08) !important; padding:10px 14px 11px !important; color:#8b9196 !important; text-shadow:none !important; }   /* a thin outlined area; its text on the same left line as the timers below (2026-11-27: off balance) */
-  .placard::before { display:none !important; }
+  .placard { background:none; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08) !important; padding:10px 14px 11px; color:#8b9196 !important; text-shadow:none; }   /* a thin outlined area; its text on the same left line as the timers below (2026-11-27: off balance) */
+  .placard::before { display:none; }
 
   @keyframes hintguide { 0%, 100% { box-shadow:inset 0 0 0 2px rgba(255,180,60,.3), 0 0 0 1px rgba(255,255,255,.12); } 50% { box-shadow:inset 0 0 0 3px rgba(255,180,60,1), 0 0 0 1px rgba(255,255,255,.12); } }
   /* the Milk+ panel: the drinks at the top, the caution and the drink timers at its lower end (the user, 2026-11-27) */
-  #milk { display:flex; flex-direction:column; } #milk .placard { margin-top:auto !important; }
-  .recipe { align-items:start !important; } .recipe button.key { margin-top:2px; }   /* every key at the top of its row, level with the drink's name, so the two columns line up (2026-11-27: uneven) */
+  #milk { display:flex; flex-direction:column; } #milk .placard { margin-top:auto; }
+  .recipe { align-items:start; } .recipe button.key { margin-top:2px; }   /* every key at the top of its row, level with the drink's name, so the two columns line up (2026-11-27: uneven) */
   #milk #effects { padding:0 14px; margin-top:10px; }   /* the timers start where the caution's text starts */
   /* the backplate and the start and pause cards, sleek too: flat gunmetal, a fine edge; no sheen, grain or big screws */
-  #wrap::before { background:linear-gradient(180deg, #25282c, #1b1e21) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 0 1px rgba(255,255,255,.04) !important; }
-  .plate { background:linear-gradient(180deg, #22262a, #1b1e22 50%, #17191c) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(0,0,0,.6), 0 3px 8px rgba(0,0,0,.5) !important; }   /* the start and pause cards: the panels' aluminium, lit from above; no bolts (2026-11-27) */
+  #wrap::before { background:linear-gradient(180deg, #25282c, #1b1e21) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 0 1px rgba(255,255,255,.04); }
+  .plate { background:linear-gradient(180deg, #22262a, #1b1e22 50%, #17191c); box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(0,0,0,.6), 0 3px 8px rgba(0,0,0,.5); }   /* the start and pause cards: the panels' aluminium, lit from above; no bolts (2026-11-27) */
   /* ── Realism pass (2026-11-27). One light, from above. Panels matte aluminium; every display dark glass with the same faint reflection;
      keys soft plastic, lit from above with a short shadow; recesses read by light (dark top, light bottom lip), not by outlines. ── */
   .inst .win, #effects .inst .win, #log, #cardDetail, .rmid, .rband { background:linear-gradient(180deg, rgba(255,255,255,.045), transparent 45%), linear-gradient(180deg, #0c0e11, #06070a) !important; box-shadow:inset 0 1px 2px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.06) !important; }
   #mineBox canvas { border-color:#050607 !important; box-shadow:0 1px 0 rgba(255,255,255,.06); }
   .recipe button.key, #pauseBtn, .rks, .go.pl { background:linear-gradient(180deg, #2a2e33, #1d2024) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 1px 0 rgba(0,0,0,.6), 0 2px 3px rgba(0,0,0,.35) !important; }
   .key .face, #pauseBtn .face, .rks .face, .go.pl .face { background:#0a0b0d !important; box-shadow:inset 0 1px 2px rgba(0,0,0,.9) !important; }
-  .recipe button.key kbd.k, .rks kbd.k, kbd.k { background:linear-gradient(180deg, #34383d, #25292d) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 1px 0 rgba(0,0,0,.6) !important; }
-  .key.ready { box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 1px 0 rgba(0,0,0,.6), 0 2px 3px rgba(0,0,0,.35) !important; }
+  .recipe button.key kbd.k, .rks kbd.k, kbd.k { background:linear-gradient(180deg, #34383d, #25292d); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 1px 0 rgba(0,0,0,.6); }
+  .key.ready { box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 1px 0 rgba(0,0,0,.6), 0 2px 3px rgba(0,0,0,.35); }
   .placard { box-shadow:inset 0 1px 0 rgba(0,0,0,.6), inset 0 -1px 0 rgba(255,255,255,.06), inset 1px 0 0 rgba(0,0,0,.4), inset -1px 0 0 rgba(255,255,255,.04) !important; }   /* an engraved groove, read by light */
    /* the concrete plate set in: shaded at the top, a light lip below */
   @keyframes hintguide { 0%, 100% { box-shadow:inset 0 2px 3px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,180,60,.3), 0 1px 0 rgba(255,255,255,.08); } 50% { box-shadow:inset 0 2px 3px rgba(0,0,0,.35), inset 0 0 0 3px rgba(255,180,60,1), 0 1px 0 rgba(255,255,255,.08); } }
   #wrap::before { background:linear-gradient(180deg, #3c4147, #2c3035 55%, #262a2e) !important; }   /* the deck a lighter gunmetal than the panels set on it (2026-11-27: too flat) */
   .box > svg.outline, #gauge, #hint { filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(0,0,0,.6)); }   /* each panel stands on the deck, lit from above: a short shadow below */
   .recipe button.key kbd.k, .rks kbd.k { background:linear-gradient(180deg, #6a7076, #454a4f) !important; color:#fff !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 1px 0 rgba(0,0,0,.6) !important; }   /* a key on a bezel stays the lighter cap: it must stand out from the plastic around it (the rule, 2026-11-26) */
-  .box h3, #camTab h3, #dosage .dzplate, .hplate { text-shadow:none !important; }   /* every name plate printed the same: no old stamped shadow on some and not others (2026-11-27) */
-  #dosage .dzplate { left:12px !important; top:10px !important; } #dosage::after { display:none !important; } #dosage { background:transparent !important; }   /* the meter's plate where every panel has it; no old sheen or backing: the dial has its own glass (2026-11-27) */
+  .box h3, #camTab h3, #dosage .dzplate, .hplate { text-shadow:none; }   /* every name plate printed the same: no old stamped shadow on some and not others (2026-11-27) */
+  #dosage .dzplate { left:12px; top:10px; } #dosage::after { display:none; } #dosage { background:transparent; }   /* the meter's plate where every panel has it; no old sheen or backing: the dial has its own glass (2026-11-27) */
   /* ADVISORY as the rover's computer (2026-11-27): dark glass like every display, a > prompt, the message typed in, the cursor a block */
   #hint { background:linear-gradient(180deg, rgba(255,255,255,.045), transparent 45%), linear-gradient(180deg, #0c0e11, #06070a); box-shadow:inset 0 1px 2px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.06); color:#e6e9ec; font:500 15px/1.6 var(--f-title); letter-spacing:.02em; text-shadow:0 0 6px rgba(255,255,255,.22); }   /* Chakra Petch in white: the cockpit's own display lettering; white is lit text, cyan stays for lamps (2026-11-27, the user's pick) */
   #hint:not(:empty)::before { content:'> '; color:rgba(230,233,236,.5); }
@@ -578,14 +578,14 @@
   #hint:empty { background:rgba(8,9,11,.45); box-shadow:inset 0 1px 2px rgba(0,0,0,.6); }
   @keyframes hintguide { 0%, 100% { box-shadow:inset 0 1px 2px rgba(0,0,0,.85), inset 0 0 0 2px rgba(255,180,60,.3); } 50% { box-shadow:inset 0 1px 2px rgba(0,0,0,.85), inset 0 0 0 3px rgba(255,180,60,1); } }
   @keyframes hintflash { 0%, 40% { background:rgba(var(--fluo-rgb),.22); } 100% { background:#0a0c0e; } }
-  #hintWrap { margin-top:10px; } #hintWrap h3 { margin-bottom:8px; } #hint { margin:0 !important; }   /* ADVISORY a panel like every other: the same frame, tab and plate; the message screen inside it (2026-11-27) */
+  #hintWrap { margin-top:10px; } #hintWrap h3 { margin-bottom:8px; } #hint { margin:0; }   /* ADVISORY a panel like every other: the same frame, tab and plate; the message screen inside it (2026-11-27) */
   /* the pause screen (2026-11-27): the stats as the Rover panel's rows; the volume as the radio's rocker */
   .pstats { width:100%; max-width:320px; text-align:left; } .pstats .inst { grid-template-columns:1fr 120px; } .pstats .inst .win { grid-column:2; }
   .pstats .win small { font:500 12px var(--f-small); color:var(--dim); margin-left:4px; text-shadow:none; }
   .pvol { display:flex; align-items:center; gap:14px; } .pvol .eng { font:600 12px/1 var(--f-small); letter-spacing:.1em; text-transform:uppercase; color:#8b9196; }
   .pvol .rks { height:36px; } .pvol .rks .face { width:72px; } .pvol button.rk { font-size:17px; }
   .pvol .lvl { min-width:54px; font:600 12px/1 var(--f-small); letter-spacing:.12em; text-transform:uppercase; color:var(--fluo); text-align:left; }
-  #legendBox { margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,.07); } #legend { min-height:0 !important; padding:0 !important; background:none !important; box-shadow:none !important; clip-path:none !important; }   /* the map key: a panel like the others, its items printed on the aluminium (2026-11-27) */
+  #legendBox { margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,.07); } #legend { min-height:0; padding:0; background:none; box-shadow:none; clip-path:none; }   /* the map key: a panel like the others, its items printed on the aluminium (2026-11-27) */
 </style>
 </head>
 <body class="intro">
