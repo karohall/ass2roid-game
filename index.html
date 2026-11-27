@@ -301,7 +301,7 @@
   body.wide #c { visibility:hidden; }                                /* the sky draws the Drift, in the same place, then grows */
   #panel, #dosage, #legendBox { will-change:opacity; }   /* their fade into the Drift runs on the compositor, not a repaint each frame */
   body.wide #camTab, body.wide #mineBox > svg.outline { opacity:0; transition:opacity 6s ease 3s; }   /* no camera out there, no frame */
-  body.wide #panel, body.wide #dosage, body.wide #legendBox { opacity:0; pointer-events:none; transition:opacity 6s ease 3s; }   /* the Milk+ column and the meter melt; the Field Guide stays, to read the archive in */
+  body.wide #panel, body.wide #dosage, body.wide #legendBox, body.wide #hintWrap { opacity:0; pointer-events:none; transition:opacity 6s ease 3s; }   /* the Milk+ column and the meter melt; the Field Guide stays, to read the archive in */
   /* Screens: over the mining window, ink over the rock. Each says where you are; its one fluo button is the way on, with its key. */
   .overlay { position:absolute; inset:0; top:calc(10px + var(--tabH, 0px)); left:12px; right:12px;   /* on the picture, inside the frame */ height:calc(var(--viewH) * var(--cvk)); background:rgba(8,9,10,.72); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:14px; }
   .plate { position:relative; width:100%; max-height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:20px; padding:46px 26px 44px; clip-path:polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);   /* a bolted instrument plate, its four corners cut alike (2026-11-24) */
@@ -433,7 +433,7 @@
     box-shadow:inset 0 2px 6px rgba(0,0,0,.9), inset 0 0 0 1px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.06); padding:8px 10px; }
   #cardDetail { border-top:0; }
   #radioBox { clip-path:var(--chamfer); }   /* the same dark as every panel (the frame's bay): only the band and the lit lamps glow (2026-11-24) */
-  #radioBox { transition:filter 6s ease 2s; } body.drifting.wide #radioBox { filter:hue-rotate(62deg) saturate(1.1) brightness(.8); }   /* the Drift: a deep indigo-violet, in key with the nebulae (2026-11-17) */
+  /* the Drift: the radio keeps its own colours (2026-11-27: the violet tint mismatched the cockpit) */
   /* Control panel (2026-11-16, round 5). One housing for the whole deck: brushed gunmetal with screws, the columns set in it with seams;
      the panels are bays cut into it. A pseudo-element, so the Drift can fade it and leave the sky. */
   #wrap::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; clip-path:polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);   /* screws set into the plate, clear of the cut corners and the bezels */
@@ -586,6 +586,11 @@
   .pvol .rks { height:36px; } .pvol .rks .face { width:72px; } .pvol button.rk { font-size:17px; }
   .pvol .lvl { min-width:54px; font:600 12px/1 var(--f-small); letter-spacing:.12em; text-transform:uppercase; color:var(--fluo); text-align:left; }
   #legendBox { margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,.07); } #legend { min-height:0; padding:0; background:none; box-shadow:none; clip-path:none; }   /* the map key: a panel like the others, its items printed on the aluminium (2026-11-27) */
+  /* the shift recorder on the end card: a glass readout like every display (2026-11-27: the concrete paper mismatched) */
+  .tape { width:min(320px, 100%); padding:10px 14px 12px; color:var(--text); background:linear-gradient(180deg, rgba(255,255,255,.045), transparent 45%), linear-gradient(180deg, #0c0e11, #06070a); box-shadow:inset 0 1px 2px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.06); -webkit-mask:none; mask:none; }
+  .tape .th { font:600 12px/1 var(--f-small); letter-spacing:.14em; color:#8b9196; border-bottom:1px solid rgba(255,255,255,.07); }
+  .tape .ln span { font:600 12px/1.9 var(--f-small); letter-spacing:.1em; text-transform:uppercase; color:#8b9196; } .tape .ln i { border:0; }
+  .tape .ln b { font:700 15px/1.9 var(--f-title); color:#fff; text-shadow:0 0 6px rgba(255,255,255,.25); }
 </style>
 </head>
 <body class="intro">
@@ -2183,14 +2188,14 @@ function driftThing(kind) {   // copied once (when the image is ready), then reu
 // The radio under the Drift window, as one square with it (2026-11-17). Measured from where it stands in the layout, so it is placed
 // again whenever the layout changes (a resized window), and never left behind.
 function driftRadio(slide) {
-  const rb = $('baseRow'), st = $('stage'), pn = $('panel');
+  const rb = $('baseRow'), st = $('stage'), pn = $('panel'), wr = $('wrap'), W = wr.getBoundingClientRect(), k = W.width / wr.offsetWidth, cr = cv.getBoundingClientRect(), pr = pn.getBoundingClientRect();
   rb.style.transition = 'none'; rb.style.transform = ''; rb.style.width = '';
   const w0 = rb.offsetWidth, l0 = rb.offsetLeft, t0 = rb.offsetTop, cvb = st.offsetTop + cv.offsetTop + cv.offsetHeight;
   rb.style.width = w0 + 'px'; void rb.offsetWidth;
-  const w1 = (pn.offsetLeft + pn.offsetWidth - st.offsetLeft) + 'px';
+  const x1 = (cr.left - W.left) / k + 1, w1 = ((pr.right - cr.left) / k - 2) + 'px';   // the Drift window's own edges: the picture's, not the frame's (2026-11-27)
   if (slide) { rb.style.transition = 'transform 6s ease 5s'; clearTimeout(driftRadio.t); driftRadio.t = setTimeout(() => { rb.style.width = w1; }, 5000); }   // it only slides; its width is set once, as the slide begins
   else rb.style.width = w1;
-  rb.style.transform = `translate(${st.offsetLeft - l0}px, ${cvb + 10 - t0}px)`;
+  rb.style.transform = `translate(${x1 - l0}px, ${(cr.bottom - W.top) / k + 10 - t0}px)`;
 }
 // The night's wash takes ~0.16 s to paint: done once, soon after the page loads, while the start screen stands still (2026-11-18).
 let skyWash = null; setTimeout(() => { try { skyWash = WC.sky(1000, 880, Math.random); } catch (e) {} }, 1200);
@@ -2235,7 +2240,7 @@ function startDrift() {
       { x: W0 * 1.3, y: H0 * .5, r: 46, tilt: .35, at: 90, o: { blur: 3, n: 1100, core: .5, stars: 80, lanes: true } },
       { x: W0 * 1.4, y: H0 * .15, r: 95, tilt: .7, at: 140, o: { blur: 9, n: 700, arms: 3, core: .3 } },
     ].map(g => Object.assign(g, { rot: R() * 6.3 })),
-    sparkles: Array.from({ length: 320 }, () => [R() * W0 * 3 - W0, R() * H0, R() * 6.3, .6 + R() * 1.6]),
+    sparkles: Array.from({ length: 90 }, () => [R() * W0 * 3 - W0, R() * H0, R() * 6.3, .4 + R() * 1.4, 6 + Math.pow(R(), 2.5) * 22, R() < .55, .35 + R() * .65]),   // fewer, none alike: size, brightness, a plain point or a four-point star (2026-11-27)
     dust: [], ox: 0, oy: 0, vx: 0, vy: 0 };   // ox, oy: where you've steered to; vx, vy: the drift you gave it
   { const d = s.drift, NEB = [['#2b5a9c', '#1d7d74', '#c98d63'], ['#4a2a86', '#8e1424', '#2a3f8e'], ['#1c6f7d', '#2f55a0', '#5a2f8e'], ['#9a1626', '#4f2a80', '#7a1020'],   // deep purple and dark red beside the blues, greens and peach (round 7)
        ['#8de0d8', '#a7c4ff', '#d9b3ff'], ['#ffc2e0', '#9ec9ff', '#c9b3ff']];
@@ -2353,7 +2358,7 @@ function skyBegin() {
   const box = { x: lerp(from.x, to.x, grow), y: lerp(from.y, to.y, grow), w: lerp(from.w, to.w, grow), h: lerp(from.h, to.h, grow) };
   const k = lerp(b, to.h / H0, grow);
   skyCtx.setTransform(1, 0, 0, 1, 0, 0); skyCtx.clearRect(0, 0, sky.width, sky.height);
-  skyCtx.save(); skyCtx.beginPath(); skyCtx.rect(box.x, box.y, box.w, box.h); skyCtx.clip();
+  skyCtx.save(); skyCtx.beginPath(); skyCtx.rect(Math.round(box.x), Math.round(box.y), Math.round(box.x + box.w) - Math.round(box.x), Math.round(box.y + box.h) - Math.round(box.y)); skyCtx.clip();
   skyCtx.setTransform(k, 0, 0, k, box.x + box.w / 2 - W0 * k / 2, box.y + box.h / 2 - H0 * k / 2);
 }
 function drawDrift() {
@@ -2362,7 +2367,7 @@ function drawDrift() {
   const dt = Math.min(.1, (performance.now() - d.frame) / 1000); d.frame = performance.now();
   const W0 = cv.width, H0 = cv.height, cx = W0 / 2, cy = H0 * .45;
   ctx.fillStyle = '#0b1d31'; ctx.fillRect(-3 * W0, -2 * H0, 7 * W0, 5 * H0);   // the night: one painted wash, barely moving as you steer
-  if (d.wash) { ctx.globalAlpha = Math.min(1, (performance.now() - d.washAt) / 2500); ctx.drawImage(d.wash, -280 - d.ox * .03, -60 - d.oy * .03); ctx.globalAlpha = 1; }
+  if (d.wash) { ctx.globalAlpha = Math.min(1, (performance.now() - d.washAt) / 2500); ctx.drawImage(d.wash, W0 / 2 - 660 - d.ox * .03, H0 / 2 - 528 - d.oy * .03, 1320, 1056); ctx.globalAlpha = 1; }
   const fade = Math.min(1, e / 4000);
   if (fade < 1) {                                            // the shaft falls away beneath you
     ctx.save(); ctx.globalAlpha = 1 - fade; ctx.translate(0, fade * fade * H0); draw(); ctx.restore();
@@ -2419,10 +2424,10 @@ function drawDrift() {
   { ctx.save(); ctx.globalCompositeOperation = 'lighter';   // (drawn before the bodies, so a body passes in front of them)
     // The bridge: nothing of you left. Space sparkles.
     const spark = smooth(ramp(S.bridge - 4, S.bridge + 6, t)) * (1 - sun * .6);
-    if (spark > 0) for (const [x, y, ph, sp] of d.sparkles) {   // soft glints, slow
+    if (spark > 0) for (const [x, y, ph, sp, sz, dot, br] of d.sparkles) {   // soft glints, slow
       const a = Math.pow(Math.max(0, Math.sin(t * sp * .5 + ph)), 6) * spark;
       if (a < .02) continue;
-      ctx.globalAlpha = a * .8; ctx.drawImage(d.flare, x - 9, y - 9, 18, 18);
+      ctx.globalAlpha = a * .8 * br; if (dot) { ctx.fillStyle = '#e8eefc'; ctx.beginPath(); ctx.arc(x, y, Math.max(.6, sz * .07), 0, 6.3); ctx.fill(); } else ctx.drawImage(d.flare, x - sz / 2, y - sz / 2, sz, sz);
     }
   ctx.restore(); }
   // Planets in watercolour, arriving with the song; they sit far off, so they move only a little when you steer.
@@ -2972,7 +2977,8 @@ function radioHud() {
   const tag = st.ident ? st.ident[song.ident ?? st.songs.indexOf(song) % st.ident.length] : '';
   const line = !sound.on ? 'Radio off · <em>Press R to tune in</em>' : song.ad ? esc(song.title) : song.jingle ? (song.title && song.title !== st.name ? `${esc(st.name)} <em>· “${esc(song.title)}”</em>` : esc(st.name)) : `♪ ${esc(song.title)}${tag ? ` <em>· ${esc(tag)}</em>` : ''}`;   // the song and its tagline; the band says the station (2026-11-24)
   const tk = $('radioTicker'), box = tk.parentElement;
-  if (tk.dataset.h !== line) { tk.dataset.h = line; tk.innerHTML = line; box.classList.add('roll'); tk.style.setProperty('--dur', Math.max(12, tk.offsetWidth / 40).toFixed(1) + 's'); }   // always rolls, about 40 px a second (the user, 2026-11-24)
+  if (tk.dataset.h !== line) { tk.dataset.h = line; tk.innerHTML = line; box.classList.add('roll'); }
+  if (tk.dataset.w !== String(box.offsetWidth) + '|' + line) { tk.dataset.w = box.offsetWidth + '|' + line; tk.style.setProperty('--dur', Math.max(8, tk.offsetWidth / 40).toFixed(1) + 's'); }   // about 40 px a second over the whole run, however wide the radio is (2026-11-27: it raced in the Drift)   // always rolls, about 40 px a second (the user, 2026-11-24)
   const on = sound.on ? n.key : 'off', noPower = !!(s && running && s.drill <= 0);
   const band = $('rBand'), at = { pump: 17, disco: 50, void: 83, oddity: 99, off: 3 }, k = on === 'tape' ? radio.last : on;
   if (radioHud.prev !== undefined && radioHud.prev !== on && on !== 'off' && on !== 'tape' && on !== 'oddity') tuneStatic();   // a new station: static while the needle sweeps
