@@ -685,12 +685,11 @@ const CONFIG = {
   stamina: { stretch: 1.5 },     // instant: everything already in your system lasts 50% longer
   recovery: {},                  // instant: repairs the drill
   drill:   { wearPerSec: 4, pickSlow: 2, warnBelow: 60 },   // Frenzy wears the drill; at 0 it breaks and the pickaxe (always works) takes over
-  focus:   { durationMs: 30000 },   // steady hand: drinks do not stack (window ×1) and the meter holds still
 
   // Balance meter: −100 Stillness … 0 balanced … +100 Frenzy. Drifts back toward 0.
   // Each drink's push is multiplied by how many drinks you've had in the last windowMs.
   balance: { min: -100, max: 100, decayPerSec: 1.2, windowMs: 20000, windowMult: [1, 1.5, 2, 3] },
-  push:    { strength: 30, calm: -30, stamina: 10, focus: 10, recovery: 0 },
+  push:    { strength: 30, calm: -30, stamina: 10, recovery: 0 },
 
   charge:    { cost: 15, fuseMs: 1500, radius: 1, frenzyRadius: 2, frenzyWear: 15, crustDamage: 0.6, rumourAt: 30 },   // B: a Belt Authority blasting charge for drill samples: 3×3 (5×5 in a Frenzy, which also rattles the drill); the crust cracks but holds
   frenzy:    { durationMs: 12000, settleAt: 45, powerMult: 2, drift: 0.5, sampleLossChance: 0.12 },
@@ -703,7 +702,6 @@ const CONFIG = {
     strength: { whey: 2 },
     calm:     { powder: 2 },
     stamina:  { whey: 1, chrome: 1 },
-    focus:    { powder: 1, spores: 1 },
     recovery: { powder: 1, chrome: 1 },   // metal to mend the drill; no Whey (2026-11-14)
   },
 
@@ -800,9 +798,9 @@ const CONFIG = {
 // ─────────────────────────────────────────────────────────────────────────────
 // CONTENT: names and Field Guide copy.
 // ─────────────────────────────────────────────────────────────────────────────
-const VARIANTS = ['strength', 'calm', 'recovery', 'stamina'];   // Hyperfocus cut (2026-11-26, the user): its code stays inert, active('focus') is never true
-const VNAME = { candy: 'Candygirl', jizz: 'Doppio+', strength: 'Strength', calm: 'Calm', stamina: 'Stamina', focus: 'Hyperfocus', recovery: 'Recovery' };
-const VDESC = { strength: 'Dig harder. Stacks. Pushes toward Frenzy.', calm: 'Pulls toward Stillness, where everything comes out double.', stamina: 'Drink it last: everything already in your system lasts 50% longer.', focus: 'Drinks don’t move the meter, and an open ? seam stays open.', recovery: 'Repairs the drill after a Frenzy.' };
+const VARIANTS = ['strength', 'calm', 'recovery', 'stamina'];   // Hyperfocus was cut (2026-11-26) and its code removed (2026-11-27)
+const VNAME = { candy: 'Candygirl', jizz: 'Doppio+', strength: 'Strength', calm: 'Calm', stamina: 'Stamina', recovery: 'Recovery' };
+const VDESC = { strength: 'Dig harder. Stacks. Pushes toward Frenzy.', calm: 'Pulls toward Stillness, where everything comes out double.', stamina: 'Drink it last: everything already in your system lasts 50% longer.', recovery: 'Repairs the drill after a Frenzy.' };
 const ING = {
   whey:   { name: 'Regolith Whey',  letter: 'W', card: 'Nutrition Facts: 0 g fat, 40 g regolith. Caution: do not inhale. Fun fact: it was milk once, according to the label.' },
   powder: { name: 'Legacy Powder',  letter: 'P', card: 'Nutrition Facts: unknown; the label has fossilised. Caution: seeps upward from the Shaker Strata below. Fun fact: the Foundation believes the whole Shaker Strata began as one forgotten gym bag.' },
@@ -1151,12 +1149,11 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const frenzy = () => s.frenzyUntil > now();
 const stillness = () => s.stillUntil > now();
 const inState = kind => kind === 'still' ? stillness() : frenzy();
-const seamHeld = kind => s.heldSeam === kind && active('focus') && seamWaiting(kind);   // Hyperfocus holds the seam open after the state ends
-const seamAnswers = kind => inState(kind) || seamHeld(kind);
+const seamAnswers = kind => inState(kind);
 const tipAt = () => layer().tipAt;
 // Drinks in the dose window, and the multiplier the next drink will get.
 const windowDrinks = () => s.window.filter(t => now() - t < CONFIG.balance.windowMs);
-const nextMult = () => { if (active('focus')) return 1; const m = CONFIG.balance.windowMult; return m[Math.min(windowDrinks().length, m.length - 1)]; };
+const nextMult = () => { const m = CONFIG.balance.windowMult; return m[Math.min(windowDrinks().length, m.length - 1)]; };
 
 // ─────────────────────────────────────────────────────────────────────────────
 // THE ROCK (Prototype 4): the tile lab's rock (CONFIG.layers[i].rock), the overlay plates, the prospector.
@@ -1274,8 +1271,8 @@ function freshState() {
   return {
     layer: 0, crater: 1, depthOffset: 0, rockSeed: Math.floor(Math.random() * 1e6),   // a new rock every run
     inv: { whey: 0, powder: 0, chrome: 0, spores: 0 },
-    bottles: { strength: 0, calm: 0, stamina: 0, focus: 0, recovery: 0 },
-    fx: { strength: 0, calm: 0, stamina: 0, focus: 0, recovery: 0 }, strStacks: 0, drill: 100, drillWorn: false,
+    bottles: { strength: 0, calm: 0, stamina: 0, recovery: 0 },
+    fx: { strength: 0, calm: 0, stamina: 0, recovery: 0 }, strStacks: 0, drill: 100, drillWorn: false,
     samples: 0, meter: 0, window: [], frenzyUntil: 0, stillUntil: 0, inState: null,
     guide: [], clues: {}, charges: [], chargesSet: 0, artCrater: {}, artLayer: {}, seamOpen: { frenzy: false, still: false }, announce: '', announceUntil: 0, lastWarn: 0, firstDrink: true,
     shake: null, shakesDone: 0, pickups: 0, mysteries: 0, nasaAt: 0, invoices: 46, drillBreaks: 0, drinks: 0, dug: 0, frenzies: 0, stills: 0, lost: 0, timeMs: 0,
@@ -1390,12 +1387,6 @@ function openSeam(kind) {
   say(kind === 'still' ? 'A seam has opened. It is very quiet in there.' : 'A seam has opened. It was not on the survey.');
 }
 
-// A state ending under Hyperfocus: the seam stays open for as long as the Hyperfocus lasts.
-function holdSeam(kind) {
-  if (!active('focus') || !seamWaiting(kind)) return;
-  s.heldSeam = kind;
-  say('Hyperfocus. The seam stays open. For now.');
-}
 
 // Is there an unfound artefact of this kind sitting in an open seam on this layer?
 const seamWaiting = kind => s.seamOpen[kind] && g.some(r => r.some(c => c.t === ART && c.kind === kind));
@@ -1671,9 +1662,8 @@ function drink(v, fromShaker = false) {
   const t = now();
   // The dose window: the push is multiplied by how many drinks you've had in the last 20 s.
   const mult = nextMult();
-  s.window = active('focus') ? windowDrinks() : [...windowDrinks(), t];   // Hyperfocus: this drink leaves no trace in the window
-  const steady = active('focus') && v !== 'focus';           // Hyperfocus: the meter holds still, so stacking Strength is safe (2026-11-15: drinks used to push it ×1)
-  if (steady && v === 'strength' && !s.steadySaid) { s.steadySaid = true; say('Hyperfocus: the meter holds still. Stack away.'); }
+  s.window = [...windowDrinks(), t];
+  const steady = false;
   if (!frenzy() && !stillness() && !steady) {
     const B = CONFIG.balance;
     s.meter = Math.max(B.min, Math.min(B.max, s.meter + CONFIG.push[v] * mult));
@@ -1927,7 +1917,7 @@ function pickCrater(i) {
   // A new layer is a clean slate: Frenzy or Stillness ends, and the dosage scale is back to balanced.
   // (Milk+ already in your system keeps counting down.)
   if (s.inState || s.meter) say('New layer, clear head. The dosage scale is back to balanced.');
-  s.frenzyUntil = 0; s.stillUntil = 0; s.inState = null; s.heldSeam = null; s.meter = 0; s.window = [];
+  s.frenzyUntil = 0; s.stillUntil = 0; s.inState = null; s.meter = 0; s.window = [];
   running = true;
   say(`Rover arrived at ${next.craters[i].label}.`);
   announce(LAYER_INTRO[s.layer]);
@@ -2657,9 +2647,9 @@ function update(dt) {
   const B = CONFIG.balance;
   if (frenzy()) s.meter = B.max;
   else if (stillness()) s.meter = B.min;
-  else if (s.inState === 'frenzy') { holdSeam('frenzy'); s.inState = null; s.meter = CONFIG.frenzy.settleAt; say('Frenzy subsiding. Count your samples.');
+  else if (s.inState === 'frenzy') { s.inState = null; s.meter = CONFIG.frenzy.settleAt; say('Frenzy subsiding. Count your samples.');
     if (s.stills === 0 && s.frenzies <= CONFIG.calmRumourFrenzies) announce('Rumour: Calm, taken quickly, goes somewhere too.'); }   // only as a Frenzy ends
-  else if (s.inState === 'still') { holdSeam('still'); s.inState = null; s.meter = -CONFIG.stillness.settleAt; say('Stillness lifting. Sound returns, one thing at a time.');
+  else if (s.inState === 'still') { s.inState = null; s.meter = -CONFIG.stillness.settleAt; say('Stillness lifting. Sound returns, one thing at a time.');
     if (!s.driftRumour && !s.guide.includes('state_drift')) { s.driftRumour = true; announce('Rumour: past Stillness there is somewhere else. A Calm, drunk while everything is still, and the shaft lets go.'); } }
   else if (s.meter >= tipAt()) {
     s.frenzyUntil = t + CONFIG.frenzy.durationMs; s.inState = 'frenzy'; s.frenzies++;
@@ -2671,15 +2661,11 @@ function update(dt) {
     if (djOnAir('disco')) djSay('disco', DJS.disco.still); else djSay('void', DJS.void.still, true);   // on Disco Gravitas, Rocky Giovanni; elsewhere the Broadcaster comes through: space is not scary
     say('STILLNESS. Everything has slowed down. You do not mind.'); unlock('state_still');
     openSeam('still');
-  } else if (!active('focus')) {                     // Hyperfocus: the meter holds still
+  } else {
     const k = B.decayPerSec * dt / 1000;
     s.meter = s.meter > 0 ? Math.max(0, s.meter - k) : Math.min(0, s.meter + k);
   }
   if (!active('strength')) s.strStacks = 0;
-  if (s.heldSeam && !active('focus')) {             // the hold ends with the Hyperfocus; a later one won't reopen it
-    if (seamWaiting(s.heldSeam)) say('Hyperfocus fading. The seam seals.');
-    s.heldSeam = null;
-  }
   if (s.shake && !shaking()) finishShake();
   // Gravity.
   if (!candy() && t - lastFall > 90 && p.y + 1 < H && g[p.y + 1][p.x].t === AIR) { p.y++; lastFall = t; }   // on Candygirl you hold on
@@ -2866,7 +2852,6 @@ const REVEAL = {
   recipe_strength: () => sound.on,                       // the radio first: the Milk+ menu waits for the music
   recipe_calm:    () => known('powder') || s.bottles.calm > 0,
   recipe_stamina: () => known('chrome') || s.bottles.stamina > 0,
-  recipe_focus:   () => known('spores') || s.bottles.focus > 0,
   recipe_recovery: () => s.drillWorn || s.bottles.recovery > 0,
   recipe_candy:   () => !!s.candyFound,
   recipe_jizz:    () => !!s.jizzFound,                    // the secret menu shows once you have found it
@@ -2905,7 +2890,6 @@ function hint() {
   if (frenzy()) return seamWaiting('frenzy') ? 'FRENZY! A ? seam opened right next to you. Dig into it before it seals. The drill rattles so hard that samples shake loose.' : 'FRENZY! Double digging power, but the drill rattles so hard that samples shake loose. Go go go.';
   if (stillness()) return (seamWaiting('still') ? 'STILLNESS. A quiet ? seam opened beside you. It only answers now. Dig in, slowly.' : 'STILLNESS. Everything is slow, and so precise that samples and ingredients come out double.')
     + (s.bottles.calm || canMix('calm') ? ' One more Calm, and you will drift.' : '');
-  if (seamHeld('frenzy') || seamHeld('still')) return `Hyperfocus is holding the ${seamHeld('still') ? 'quiet ' : ''}? seam open. Dig in before it wears off (${Math.ceil((s.fx.focus - t) / 1000)}s).`;
   const firstShake = `Shaking ${VNAME[s.shake ? s.shake.v : 'strength']}… No digging until it is ready.`;
   if (shaking() && s.shakesDone === 0) return firstShake;
   // The opening steps (shake, drink, dig) come before any announcement.
@@ -2914,7 +2898,7 @@ function hint() {
   if (s.dug === 0) return 'Press ↓ to dig. Hold it down to keep digging.';
   // About to tip over: this outranks announcements and rumours, so it is never hidden.
   const sealed = sealedNear(3, false);
-  const steady = active('focus'), tipF = !steady && s.meter + CONFIG.push.strength * nextMult() >= tipAt(), tipS = !steady && s.meter + CONFIG.push.calm * nextMult() <= -tipAt();   // under Hyperfocus no drink tips you
+  const steady = false, tipF = !steady && s.meter + CONFIG.push.strength * nextMult() >= tipAt(), tipS = !steady && s.meter + CONFIG.push.calm * nextMult() <= -tipAt();   // under Hyperfocus no drink tips you
   if (tipF) return sealed && sealed.kind === 'frenzy' ? 'One more quick Strength tips you into Frenzy, and the sealed artefact (◈) gives way.' : 'One more quick Strength tips you into Frenzy.';
   if (tipS) return sealed && sealed.kind === 'still' ? 'One more quick Calm tips you into Stillness, and the sealed artefact (◈) gives way.' : 'One more quick Calm tips you into Stillness.';
   if (sealed) return `An artefact is sealed in the rock here (◈). ${sealedHow(sealed.kind)}`;
@@ -2923,7 +2907,7 @@ function hint() {
   if (s.drill < CONFIG.drill.warnBelow && !s.repaired && !frenzy()) return `The Frenzy wore your drill down to ${Math.round(s.drill)}%. At 0 it breaks and you\u2019re on the pickaxe. Recovery repairs it: press 3 (${repairText()}).`;
   if (g[p.y + 1] && g[p.y + 1][p.x].t === SLAB) return 'Näsa™ chrome below. It does not dig: dig sideways and find the gap. Näsa™ property. Do not attempt to mine when in a Frenzy. It might melt.';
   if (layer().shakers && !s.mysteries && g.slice(Math.floor(cam), Math.floor(cam) + VIEW).some(r => r.some(c => c.t === SHAKER))) return 'A fossilised shaker in view: break it and you drink whatever is inside.';
-  if (s.frenzies === 0 && s.stills === 0 && s.drinks < 4 && windowDrinks().length && !active('focus')) return 'Rumour: the Foundation measures how fast, not just how much. Drink again while Next drink shows ×1.5, and it pushes harder.';
+  if (s.frenzies === 0 && s.stills === 0 && s.drinks < 4 && windowDrinks().length) return 'Rumour: the Foundation measures how fast, not just how much. Drink again while Next drink shows ×1.5, and it pushes harder.';
   if (nearCrust && power() < L.crustMinPower && p.y === H - 4 && !canMix('strength') && !s.bottles.strength) return 'The last survey left Regolith Whey in this row, just above the crust. Dig sideways.';
   if (nearCrust && power() < L.crustMinPower) return `The crust below needs digging power ${L.crustMinPower}. You have ${power()}. ${L.crustMinPower > 4 ? 'Stack Strength: drink it twice.' : 'Drink Strength.'}`;
   if (seamWaiting('frenzy')) return 'The ? seam has sealed. It responds to Frenzy only.';
@@ -3125,13 +3109,13 @@ function drawGaugeMeter(t) {
     const edge = st === 'frenzy' ? 4 : -1, on = st ? i === edge : i === lvl, col = st === 'frenzy' ? '#ffb43c' : st === 'still' ? '#a9c0dc' : '#ffffff';
     const txt = i === edge ? (st === 'frenzy' ? 'FRENZY' : 'STILLNESS') : ['Get out', 'Coward', 'Meh', 'We see you', 'Hell yeah'][i]; if (el.textContent !== txt) el.textContent = txt;
     attr(el, 'fill', on ? col : '#7d858d'); attr(el, 'style', on ? `filter:drop-shadow(0 0 5px ${st === 'frenzy' ? 'rgba(255,180,60,.9)' : st === 'still' ? 'rgba(169,192,220,.9)' : 'rgba(var(--fluo-rgb),.85)'})` : ''); });
-  // The Next drink gauge (the dose window): what the next drink is multiplied by, and how long that lasts; Hyperfocus holds it at ×1.
-  const W = GZ.win, win = windowDrinks(), open = win.length && !st && !active('focus'), m = nextMult(), left = open ? Math.max(0, Math.max(...win) + CONFIG.balance.windowMs - t) : 0;
+  // The Next drink gauge (the dose window): what the next drink is multiplied by, and how long that lasts.
+  const W = GZ.win, win = windowDrinks(), open = win.length && !st, m = nextMult(), left = open ? Math.max(0, Math.max(...win) + CONFIG.balance.windowMs - t) : 0;
   const wU = open ? left / CONFIG.balance.windowMs * 2 - 1 : -1, wCol = open ? '#34e6ff' : '#5f656b';
   for (const ln of G.querySelectorAll('.wneedle line')) { gSeg(ln, W, wU, W.R * (W.in ? .58 : .28), W.R + 8); attr(ln, 'stroke', wCol); }
   attr(q('wfill'), 'd', open ? gArc(W, -1, wU, W.R - 5.5) : ''); attr(q('wfill'), 'stroke', wCol);
-  put(q('wread'), '×' + (open ? m : 1)); attr(q('wread'), 'fill', open || (active('focus') && !st) ? '#34e6ff' : '#5f656b');
-  put(q('wsub'), active('focus') && !st ? 'steady hand' : open ? Math.ceil(left / 1000) + 's' : '');
+  put(q('wread'), '×' + (open ? m : 1)); attr(q('wread'), 'fill', open ? '#34e6ff' : '#5f656b');
+  put(q('wsub'), open ? Math.ceil(left / 1000) + 's' : '');
   [['gs', CONFIG.push.strength, REVEAL.recipe_strength()], ['gc', CONFIG.push.calm, REVEAL.recipe_calm()]].forEach(([c, push, known]) => {
     const el = q(c); if (!open || !known) { attr(el, 'opacity', 0); return; }
     gSeg(el, M, gU(Math.max(CONFIG.balance.min, Math.min(CONFIG.balance.max, s.meter + push * m))), M.R - 56, M.R + 10); attr(el, 'opacity', .75); });
