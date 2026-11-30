@@ -610,6 +610,9 @@
   .recipe .name > .rt { margin-top:5px; padding-bottom:8px; } #recipes .ph.on { padding-bottom:8px; }
   #milk .placard { padding-top:8px; padding-bottom:9px; } #milk #effects { margin-top:8px; }
   body.fitting .placard .ph { display:block !important; }   /* CAUTION is measured too (it shares the placeholders' class, which hide while the page is measured) */
+  /* Prototype 5, layout C: Ingredients in the right column; the Rover panel full width, its readouts two by two; the dosage meter gets the room */
+  #row2 { grid-template-columns:1fr; }
+  #rover { display:grid; grid-template-columns:1fr 1fr; column-gap:28px; align-content:start; } #rover > .phead, #rover > .row, #rover > div:last-child { grid-column:1 / -1; }
 </style>
 </head>
 <body class="intro">
@@ -635,18 +638,7 @@
   </div>
 
   <div id="panel">
-    <div class="box later" id="milk" data-reveal="recipe_strength">   <!-- waits whole, like the Field Guide, until its first recipe (2026-11-24) -->
-      <h3>Milk+ menu</h3>
-      <div id="recipes"></div>
-      <div class="small later placard" data-reveal="drink"><b class="ph">Caution</b>Quick drinks push harder. Double check any possible interactions. Interaction states may reveal otherwise inaccessible substrate. This is not a recommendation.</div>
-      <div class="later" data-reveal="drink" id="effects"><div class="none">Nothing active</div></div>
-    </div>
-
-    <div id="row2">   <!-- Ingredients and the Rover panel side by side, each half as wide (2026-11-26) -->
-      <div class="box later" data-reveal="pickup">
-        <h3>Ingredients</h3>
-        <div id="ingredients"></div>
-      </div>
+    <div id="row2">   <!-- the Rover panel, full width, its readouts in two columns (Prototype 5: Ingredients moved to the right column, the meter got the room) -->
       <div class="box later" data-reveal="dig" id="rover">
         <div class="phead"><h3>Rover panel</h3><span class="pkeys"><button id="restartBtn" class="later" data-reveal="started"><span class="face">Restart<small>N</small></span></button><button id="pauseBtn" class="later" data-reveal="started"><span class="face">Pause<small>Space</small></span></button></span></div>
         <div class="row" style="display:none"><span id="layerName">Regolith Prime</span><span id="crater" class="small"></span></div>   <!-- where you are: the shaft cam's header (2026-11-24) -->
@@ -663,6 +655,13 @@
         </div>
       </div>
     </div>
+    <div class="box later" id="milk" data-reveal="recipe_strength">   <!-- waits whole, like the Field Guide, until its first recipe (2026-11-24) -->
+      <h3>Milk+ menu</h3>
+      <div id="recipes"></div>
+      <div class="small later placard" data-reveal="drink"><b class="ph">Caution</b>Quick drinks push harder. Double check any possible interactions. Interaction states may reveal otherwise inaccessible substrate. This is not a recommendation.</div>
+      <div class="later" data-reveal="drink" id="effects"><div class="none">Nothing active</div></div>
+    </div>
+
   </div>
 
   <div id="panel2" class="panel">
@@ -670,6 +669,11 @@
       <div class="phead"><h3>Field Guide</h3><span class="pmeta">Kroeber Foundation</span></div>
       <div id="guide"></div>
       <div id="cardDetail" class="small"></div>
+    </div>
+
+    <div class="box later" data-reveal="pickup" id="ingBox">   <!-- under the Field Guide, which names the same ingredients (Prototype 5) -->
+      <h3>Ingredients</h3>
+      <div id="ingredients"></div>
     </div>
 
     <div class="box later" data-reveal="drink">
@@ -3324,7 +3328,7 @@ function placeMeter() {
   put($('effects'), ['Strength ×2', 'Stamina', 'Frenzy'].map(n => '<div class="inst"><span class="eng">' + n + '</span><span class="win"><span>45<small>sec</small></span></span></div>').join(''));   // a long but real one
   const hint0 = $('hint').innerHTML; $('hint').textContent = LONGEST_HINT;   // the hint as fit() measures it
   rows.forEach(el => el.classList.add('shown')); document.body.classList.add('fitting');
-  const row1 = Math.max($('panel').offsetHeight, panel2Need - 240), w = $('wrap');   // the right column has rows 1 and 2
+  const row1 = $('panel').offsetHeight, w = $('wrap');   // the Milk+ menu and the Rover panel at their fullest, no taller: the right column's needs go to the meter's row (row2, below)
   w.style.setProperty('--row1', row1 + 'px');
   const row2 = Math.max(230, MID_ROWS - row1, panel2Need - row1 - 10); w.style.setProperty('--row2', row2 + 'px');   // the dosage meter takes the height the Milk+ menu gives back (Prototype 5)
   $('row2').style.minHeight = $('row2').offsetHeight + 'px';   // Ingredients and the Rover panel keep their fullest height: rows still to come wait there, not in the Milk+ menu
@@ -3350,7 +3354,7 @@ function fit() {
   // The card box is as tall as the longest card, so no card is ever cut off and choosing one never moves the page.
   const cd = $('cardDetail'), card0 = cd.innerHTML; cd.style.height = 'auto'; let tallest = 0;
   for (const e of guideEntries()) { cd.innerHTML = cardHTML(e).replace(/ src="[^"]*"/, ''); tallest = Math.max(tallest, cd.offsetHeight); }   // with room for its photo, without loading it
-  cd.style.height = tallest + 'px'; $('panel2').style.height = ''; panel2Need = $('panel2').offsetHeight;   // the column, with the longest card
+  cd.style.height = tallest + 'px'; $('panel2').style.height = ''; const log0 = $('log').innerHTML; $('log').innerHTML = ''; panel2Need = Math.max(panel2Need, $('panel2').offsetHeight); $('log').innerHTML = log0;   /* measured with the log empty: it takes the room left and cuts off old lines, so it never sets the height (Prototype 5) */   /* never less than before: the right column now sets the meter's row, and a card measured shorter later must not make the cockpit jump (Prototype 5) */   // the column, with the longest card
   cd.style.height = 'auto'; cd.innerHTML = card0;
   placeMeter();
   $('hint').textContent = LONGEST_HINT; $('hint').style.minHeight = $('hint').offsetHeight + 'px';
