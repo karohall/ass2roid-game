@@ -881,10 +881,10 @@ const STATIONS = ['pump', 'disco', 'void'];
 const JINGLE = (path, title) => ({ title, file: `audio/Radio/${path}`, jingle: true });
 const JINGLES = {
   pump: [['hard rock heavy ore', 'Hard rock, heavy ore'], ['milk+ ad', 'Milk+. Shake it.'], ['kein schmerz, kein erz', 'Kein Schmerz, kein Erz'], ['hard muscles, hard rock', 'Hard muscles, hard rock']]
-    .map(([n, t]) => JINGLE(`The Pump Zone/radio jingles/${n}.wav`, t)),
+    .map(([n, t]) => JINGLE(`The Pump Zone/radio jingles/${n}.mp3`, t)),
   disco: [JINGLE('Disco Gravitas/Disco Gravitas jingle 1 - Stasera, the stars are ours.mp3', 'Stasera, the stars are ours')],   // the words, from the user (2026-11-24)
   void: [['108.1', '108.1'], ['golden record', 'The golden record'], ['in space no one can hear you cry', 'In space no one can hear you cry'], ['dying stars shine brighter', 'Dying stars shine brighter'], ['welcome to the never-ending show', 'Welcome to the never-ending show']]
-    .map(([n, t]) => JINGLE(`Void FM/jingles/${n}.wav`, t)),
+    .map(([n, t]) => JINGLE(`Void FM/jingles/${n}.mp3`, t)),
 };
 const NASA_ADS = [{ ...JINGLE('Näsa Big Space/Näsa Big Space Commercial.mp3', 'A word from Näsa™. Big Space™.'), ad: true }, { ...JINGLE('Näsa Big Space/Näsa Big Space - short interlude.mp3', 'Näsa™. Big Space™.'), ad: true }];
 function between(key) {   // what plays before the next song: a Näsa ad, a jingle, or nothing
@@ -936,7 +936,7 @@ const nowPlaying = () => songOf(radioNow()).title;
 // Coach Rocky, the Pump Zone: loud, German, counting reps. The Broadcaster, Void FM: calm, facts about the dark.
 // Rocky Giovanni, Disco Gravitas (2026-11-17): Italian, warm, amore.
 const clip = (folder, name) => `audio/Radio/${folder}/${name}.mp3`;
-const ROCKY = name => `audio/Radio/The Pump Zone/coach rocky compressed/${name}.wav`, VOICE = name => clip('Void FM/The Broadcaster', name), GIO = name => clip('Disco Gravitas/Rocky Giovanni', name);   // Rocky: the user's compressed takes
+const ROCKY = name => `audio/Radio/The Pump Zone/coach rocky compressed/${name}.mp3`, VOICE = name => clip('Void FM/The Broadcaster', name), GIO = name => clip('Disco Gravitas/Rocky Giovanni', name);   // Rocky: the user's compressed takes
 const DJS = {
   pump: {
     breaks: ['hydrate dominate excavate', 'no pain no gain', 'näsa jab', 'side effects'].map(ROCKY),
@@ -3423,7 +3423,7 @@ addEventListener('focus', startLabel); addEventListener('blur', startLabel); sta
 
   // Sound: the game's radio stays on but muted (the drill needs its music); the trailer plays its own cues.
   const SONGS = {
-    jingle: "The Pump Zone/radio jingles/hard muscles, hard rock.wav",
+    jingle: "The Pump Zone/radio jingles/hard muscles, hard rock.mp3",
     shaft: 'The Pump Zone/The Pump Zone Down In The Shaft.mp3',
     disco: 'Disco Gravitas/Disco Gravitas Amore Orbitale.mp3',
     hard: 'The Pump Zone/The Pump Zone Hard Hat, Hard Body.mp3',
