@@ -176,7 +176,7 @@ document.fonts.ready.then(() => Promise.all(['700 30px "Chakra Petch"', '600 10p
     el.append(box); };
   [[['fluo', 'New compound'], 'New compound: <em>Legacy Powder</em>. <em>Endurance</em> (<b>Press 2</b>) can now be mixed: digging costs no drill wear for a while.', ['#00ff73', '#e1e4e6', '#969da4', '#c9ccc9'], 'A new compound: the role is “found”, so fluo.'],
    [['fluo', 'Recovered'], 'Recovered: <em>The Polaroid</em>. Finder’s fee from the Kroeber Foundation: +12 drill samples. It is in the archive cabinet.', ['#00ff73', '#e1e4e6', '#969da4', '#c9ccc9'], 'An artefact from a seam: the same family, its own word.'],
-   [['jizz', 'Secret menu'], 'Secret menu: <em>Jizz+</em>. Two whey and a powder, poured by the bartender. For 45 seconds, every shake makes two bottles. Order it with <b>Press 9</b>.', ['#b9d3f0', '#a993d6', '#e1e4e6'], 'A secret: the tag and the confetti in its own pastel, with the secret menu’s violet.'],
+   [['jizz', 'Secret menu'], 'Secret menu: <em>Doppio+</em>. Two whey and a powder, poured by the bartender. For 45 seconds, every shake makes two bottles. Order it with <b>Press 9</b>.', ['#b9d3f0', '#a993d6', '#e1e4e6'], 'A secret: the tag and the confetti in its own pastel, with the secret menu’s violet.'],
    [['steel', 'Rumour'], 'Rumour: the Milk+ bar serves one drink that isn’t on the menu. You order it with <b>Press 0</b>.', null, 'A rumour is a hint, not a find: a steel tag and no confetti.'],
   ].forEach(([[role, tag], text, cols, cap], i) => { const w = document.createElement('div'); w.className = 'hwrap';
     w.innerHTML = `<div class="hint"><div class="head"><span class="tag ${role === 'fluo' ? '' : role}">${tag}</span></div><p>${text}</p></div><div class="hcap">${cap}</div>`;

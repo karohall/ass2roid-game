@@ -141,13 +141,13 @@ const MENU = [
   { n:'1', name:'Strength', does:'Dig harder. Stacks. Pushes toward Frenzy.', rc:'2 Regolith Whey · 1 Legacy Powder', st:'can' },
   { n:'2', name:'Calm', does:'Pulls toward Stillness, where everything comes out double.', rc:'2 Regolith Whey · 1 Chrome Filings', st:'ready' },
   { n:'3', name:'Recovery', does:'Repairs the drill after a Frenzy.', rc:'needs 1 Chrome Filings (have 0)', st:'locked' },
-  { n:'9', name:'Jizz+', rc:'1 of each, shaken twice', st:'can', sec:'jizz' },
+  { n:'9', name:'Doppio+', rc:'1 of each, shaken twice', st:'can', sec:'jizz' },
 ];
 function cellsFor(o) {
   return `<div class="cols"><div class="strip">${STATES.map(s => `<div class="cell"><div class="bed">${KEY[o](s.n || '1', s.cls, s.p)}</div><span>${s.name}</span></div>`).join('')}</div>
     <div><div class="milk"><h3>Milk+ menu</h3><div class="recipes">${MENU.map((m, i) => `<div class="recipe ${m.sec || ''}"><div class="name"><b>[${m.n}] ${m.name}</b>${m.does ? `<span class="does">${m.does}</span>` : ''}<span class="small">${m.rc}</span></div>
       <div class="k" data-o="${o}" data-i="${i}">${KEY[o](m.n, (m.sec || '') + ' ' + m.st)}</div></div>`).join('')}</div></div>
-      <div class="ctx-cap">Live: click, or press <kbd>1</kbd> <kbd>2</kbd> <kbd>9</kbd>. Strength and Jizz+ shake, Calm is ready to drink, Recovery is missing its filings.</div></div></div>`;
+      <div class="ctx-cap">Live: click, or press <kbd>1</kbd> <kbd>2</kbd> <kbd>9</kbd>. Strength and Doppio+ shake, Calm is ready to drink, Recovery is missing its filings.</div></div></div>`;
 }
 document.querySelectorAll('.sec[data-o]').forEach(sec => sec.insertAdjacentHTML('beforeend', cellsFor(sec.dataset.o)));
 

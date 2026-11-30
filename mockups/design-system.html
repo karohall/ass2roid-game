@@ -28,7 +28,7 @@
   --amber:   #ffb43c;   /* warnings: wear, tip points */
   --violet:  #a993d6;   /* the secret menu as a whole: its labels, its keys */
   --candy:   #f2b8d6;   /* Candygirl: pastel pink, the rave's colour */
-  --jizz:    #b9d3f0;   /* Jizz+: pastel blue */
+  --jizz:    #b9d3f0;   /* Doppio+ (was Jizz+; the token keeps its code name): pastel blue */
   --nasa:    #0000dd;
   --alu:     #1e2125;   /* panels: #22262a at the top to #17191c at the foot (27 Nov) */
   --glass:   #090b0d;   /* every display: #0c0e11 to #06070a, a faint reflection above */
@@ -447,7 +447,7 @@ h1, h2, h3, p { margin: 0; }
   // Colour swatches, with contrast against the background where it matters.
   const C = [['Ink', '--ink', 'background'], ['Panel', '--panel', 'panels'], ['Raised', '--raised', 'tiles, hover'], ['Steel', '--steel', 'lines, labels, secondary text'],
              ['Text', '--text', 'text'], ['Faint', '--faint', 'locked, tertiary'], ['Aluminium', '--alu', 'panels, lit from above'], ['Glass', '--glass', 'every display'], ['Deck', '--deck', 'the gunmetal the panels sit on'], ['Fluo', '--fluo', 'the one glow'], ['Spore', '--spore', 'Crack Spores'],
-             ['Amber', '--amber', 'attention: warnings, wear, calls'], ['Violet', '--violet', 'the secret menu'], ['Candy', '--candy', 'Candygirl'], ['Jizz', '--jizz', 'Jizz+'], ['Näsa', '--nasa', 'Näsa only']];
+             ['Amber', '--amber', 'attention: warnings, wear, calls'], ['Violet', '--violet', 'the secret menu'], ['Candy', '--candy', 'Candygirl'], ['Doppio', '--jizz', 'Doppio+'], ['Näsa', '--nasa', 'Näsa only']];
   const css = getComputedStyle(document.documentElement), hex = v => css.getPropertyValue(v).trim();
   const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return ((Math.max(x, y) + .05) / (Math.min(x, y) + .05)).toFixed(1); };
