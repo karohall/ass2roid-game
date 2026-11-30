@@ -601,6 +601,10 @@
   .recipe button.key { grid-column:2; grid-row:1 / span 3; align-self:start; }
   .recipe .name > b + br + .rt { grid-area:2 / 1; }   /* the secret menu has no description line: its recipe sits right under the name */
   #recipes .ph.on { grid-row:span 3; padding-bottom:14px; }
+  /* Start digging, on every new layer: amber and breathing like Begin shift until pressed (Prototype 5, 2026-11-30) */
+  #loadGlow { display:inline-flex; animation:goglow 1.8s ease-in-out infinite; } #loadGlow:has(.go.pl.buffering) { animation:none !important; }
+  #loadGo.go.pl:not(.buffering) .face i:first-child { animation:plbreathe 1.8s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { #loadGlow, #loadGo.go.pl .face i:first-child { animation:none !important; } #loadGlow { filter:drop-shadow(0 0 8px rgba(255,180,60,.6)); } }
 </style>
 </head>
 <body class="intro">
@@ -1884,7 +1888,7 @@ function breakthrough() {
     setTimeout(() => {
       if (!$('loadGo')) return;                               // the loading screen is already gone
       if ($('roverWhere')) $('roverWhere').textContent = 'Rover parked at';   // it has arrived: no longer en route (2026-11-17)
-      $('loadGo').outerHTML = '<button id="loadGo" class="go pl"><span class="face"><i>Start digging</i><i>Enter</i></span></button>'; $('loadGo').onclick = () => buffer($('loadGo'), () => pickCrater(i));
+      $('loadGo').outerHTML = '<span id="loadGlow"><button id="loadGo" class="go pl amber"><span class="face"><i>Start digging</i><i>Enter</i></span></button></span>';   // amber and breathing like Begin shift: the way on (Prototype 5) $('loadGo').onclick = () => buffer($('loadGo'), () => pickCrater(i));
       menuKeys = k => { if (k === 'ArrowDown' || k === 's' || k === 'Enter' || k === ' ') buffer($('loadGo'), () => pickCrater(i)); };
     }, CONFIG.loadingMs);
     return;
