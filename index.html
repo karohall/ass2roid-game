@@ -601,10 +601,10 @@
   .recipe button.key { grid-column:2; grid-row:1 / span 3; align-self:start; }
   .recipe .name > b + br + .rt { grid-area:2 / 1; }   /* the secret menu has no description line: its recipe sits right under the name */
   #recipes .ph.on { grid-row:span 3; padding-bottom:14px; }
-  /* Start digging, on every new layer: amber and breathing like Begin shift until pressed (Prototype 5, 2026-11-30) */
-  #loadGlow { display:inline-flex; animation:goglow 1.8s ease-in-out infinite; } #loadGlow:has(.go.pl.buffering) { animation:none !important; }
-  #loadGo.go.pl:not(.buffering) .face i:first-child { animation:plbreathe 1.8s ease-in-out infinite; }
-  @media (prefers-reduced-motion: reduce) { #loadGlow, #loadGo.go.pl .face i:first-child { animation:none !important; } #loadGlow { filter:drop-shadow(0 0 8px rgba(255,180,60,.6)); } }
+  /* Start digging on every new layer, and Resume: amber and breathing like Begin shift until pressed (Prototype 5, 2026-11-30) */
+  :is(#loadGlow, #resumeGlow) { display:inline-flex; animation:goglow 1.8s ease-in-out infinite; } :is(#loadGlow, #resumeGlow):has(.go.pl.buffering) { animation:none !important; }
+  :is(#loadGo, #resume).go.pl:not(.buffering) .face i:first-child { animation:plbreathe 1.8s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { :is(#loadGlow, #resumeGlow), :is(#loadGo, #resume).go.pl .face i:first-child { animation:none !important; } :is(#loadGlow, #resumeGlow) { filter:drop-shadow(0 0 8px rgba(255,180,60,.6)); } }
 </style>
 </head>
 <body class="intro">
@@ -2561,7 +2561,7 @@ function pause() {
     ${journey(s.layer)}
     <div class="pstats">${[['Depth', depthNow() + '<small>m</small>'], ['Drill samples', s.samples], ['Field Guide', s.guide.length + '<small>/ ' + guideEntries().length + '</small>'], ['Shift', fmt(Math.floor(s.timeMs / 1000))]].map(([k, v]) => `<div class="inst"><span class="eng">${k}</span><span class="win"><span>${v}</span></span></div>`).join('')}</div>
     <p class="note">The Rock will wait. It has waited before.</p>
-    <button id="resume" class="go pl"><span class="face"><i>Resume</i><i>Space</i></span></button>
+    <span id="resumeGlow"><button id="resume" class="go pl amber"><span class="face"><i>Resume</i><i>Space</i></span></button></span>
     <div class="pvol" id="pauseVol"><span class="eng">Radio volume</span><div class="rks"><kbd class="k">V</kbd><span class="face"><button class="rk" data-vol="1" aria-label="Quieter">−</button><button class="rk" data-vol="-1" aria-label="Louder">+</button></span></div><span class="lvl" id="pauseVolLvl">${VOLUMES[radio.vol].name}</span></div>`);   // where people look to change things
   $('resume').onclick = () => buffer($('resume'), resume);
   document.querySelectorAll('#pauseVol button.rk').forEach(b => b.onclick = () => volumeKey(+b.dataset.vol));   // the same rocker as the radio's
