@@ -141,13 +141,13 @@
   @keyframes rowguide { 50% { outline-color:rgba(255,180,60,1); } }
   .box.hinted > svg.outline path:first-of-type, #dosage.hinted .bez { stroke:var(--amber); animation:radiocall 1.8s ease-in-out infinite; }   /* named in the hint: look here */
   @media (prefers-reduced-motion: reduce) { #hint.guide, .recipe.guide, #radioBox.call > svg.outline path:first-of-type, #milk.call > svg.outline path:first-of-type, .box.hinted > svg.outline path:first-of-type, #dosage.hinted .bez { animation:none; } .recipe.guide { outline-color:var(--amber); } #hint.guide { box-shadow:inset 0 0 0 3px var(--amber); } }
-  #pauseBtn { width:auto; flex:none; height:28px; padding:3px; display:inline-flex; align-items:stretch; background:linear-gradient(180deg, #2b2f33, #1b1e21);   /* an aviation key, like Shake/Drink (2026-11-26) */
+  :is(#pauseBtn, #restartBtn) { width:auto; flex:none; height:28px; padding:3px; display:inline-flex; align-items:stretch; background:linear-gradient(180deg, #2b2f33, #1b1e21);   /* an aviation key, like Shake/Drink (2026-11-26) */
     box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 2px 0 #08090a, 0 0 0 1px #08090a; clip-path:var(--chamfer-s); transition:transform .06s; }
-  #pauseBtn::before { display:none; } #pauseBtn:disabled { opacity:1; }
-  #pauseBtn .face { display:flex; align-items:center; gap:8px; padding:0 9px; background:#050607; box-shadow:inset 0 1px 3px rgba(0,0,0,.95); font:600 12px/1 var(--f-small); letter-spacing:.14em; text-transform:uppercase; color:#d9dde0; text-shadow:0 0 6px rgba(255,255,255,.2); }
-  #pauseBtn .face small { font:600 12px/1 var(--f-small); letter-spacing:.1em; color:#5f656b; text-shadow:none; }   /* its key, engraved */
-  #pauseBtn:disabled .face { color:#353a3f; text-shadow:none; }   /* dark when it can't pause */
-  #pauseBtn:not(:disabled):active { transform:translateY(1px); }
+  :is(#pauseBtn, #restartBtn)::before { display:none; } :is(#pauseBtn, #restartBtn):disabled { opacity:1; }
+  :is(#pauseBtn, #restartBtn) .face { display:flex; align-items:center; gap:8px; padding:0 9px; background:#050607; box-shadow:inset 0 1px 3px rgba(0,0,0,.95); font:600 12px/1 var(--f-small); letter-spacing:.14em; text-transform:uppercase; color:#d9dde0; text-shadow:0 0 6px rgba(255,255,255,.2); }
+  :is(#pauseBtn, #restartBtn) .face small { font:600 12px/1 var(--f-small); letter-spacing:.1em; color:#5f656b; text-shadow:none; }   /* its key, engraved */
+  :is(#pauseBtn, #restartBtn):disabled .face { color:#353a3f; text-shadow:none; }   /* dark when it can't pause */
+  :is(#pauseBtn, #restartBtn):not(:disabled):active { transform:translateY(1px); }
   @keyframes ticker { from { transform:translateX(0); } to { transform:translateX(-100%); } }   /* rolls in from the right, out to the left */
   #rover > .row:not(:first-child) { font-size:12px; line-height:1.5; }   /* the layer and blast rows, small */
   #rover > .row.later { margin-top:6px; } #rover > .row.later > span:first-child { font:400 12px var(--f-small); color:var(--dim); }
@@ -374,7 +374,7 @@
   .lamprow ol { margin:0; padding:0; list-style:none; counter-reset:s; } .lamprow li { counter-increment:s; } .lamprow li::before { content:counter(s) '. '; color:var(--faint); }
   .keys { display:grid; grid-template-columns:auto auto; gap:8px 12px; align-items:center; font:400 12px var(--f-text); color:var(--dim); text-align:left; }
   .keys span:nth-child(odd) { justify-self:end; display:flex; gap:4px; }
-  kbd.k, .go kbd, .btn2 kbd, #pauseBtn kbd { display:inline-grid; place-items:center; box-sizing:border-box; min-width:20px; height:20px; padding:0 5px; font:700 11px/1 var(--f-title); letter-spacing:.04em; color:#e8ebee; background:linear-gradient(180deg, #3a3f44, #24282c); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 -2px 0 rgba(0,0,0,.5); clip-path:polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); }   /* one keycap everywhere (2026-11-24) */
+  kbd.k, .go kbd, .btn2 kbd, :is(#pauseBtn, #restartBtn) kbd { display:inline-grid; place-items:center; box-sizing:border-box; min-width:20px; height:20px; padding:0 5px; font:700 11px/1 var(--f-title); letter-spacing:.04em; color:#e8ebee; background:linear-gradient(180deg, #3a3f44, #24282c); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 -2px 0 rgba(0,0,0,.5); clip-path:polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); }   /* one keycap everywhere (2026-11-24) */
   .gokey { margin-top:-12px; font:500 12px/1 var(--f-small); letter-spacing:.04em; color:var(--dim); }   /* a bright button carries no key: it is taught just under it (2026-11-24) */
   #start .keys { gap:12px 16px; font:400 15px/1.4 var(--f-text); }   /* the start screen read at a real size (2026-11-26: "way too tiny") */
   #start .keys kbd.k { min-width:30px; height:30px; padding:0 9px; font-size:13px; } #start .keys kbd.k.ar { width:30px; padding:0; } #start .keys kbd.k.ar svg { width:14px; height:14px; }
@@ -535,8 +535,8 @@
   body.shiftOn .box h3::before, body.shiftOn #camTab h3::before, body.shiftOn #dosage .dzplate::before, body.shiftOn .hplate i { box-shadow:0 0 4px var(--fluo) !important; }
   #log, #cardDetail, #ingredients, #recipes { background:none; box-shadow:none; }
   .recipe { border-top:0; padding-top:0 !important; margin:0 !important; } #recipes { row-gap:14px; } #recipes .ph.on { margin:0; }   /* rows parted by even space, no lines: both columns start level (2026-11-27: uneven) */
-  .recipe button.key, #pauseBtn, .rks, .go.pl { background:#1c1f22 !important; box-shadow:0 0 0 1px rgba(255,255,255,.09) !important; }
-  .key .face, #pauseBtn .face, .rks .face, .go.pl .face { background:#0b0c0e !important; box-shadow:none !important; }
+  .recipe button.key, :is(#pauseBtn, #restartBtn), .rks, .go.pl { background:#1c1f22 !important; box-shadow:0 0 0 1px rgba(255,255,255,.09) !important; }
+  .key .face, :is(#pauseBtn, #restartBtn) .face, .rks .face, .go.pl .face { background:#0b0c0e !important; box-shadow:none !important; }
   .key .face i, button.rk { background:#121417 !important; }
   .key.ready { box-shadow:0 0 0 1px rgba(255,255,255,.09); } .key.ready .face i:last-child { box-shadow:none; background:var(--fluo) !important; }
   .recipe button.key kbd.k, .rks kbd.k { background:#2a2e32 !important; box-shadow:none !important; color:#d9dde0 !important; }
@@ -557,8 +557,8 @@
      keys soft plastic, lit from above with a short shadow; recesses read by light (dark top, light bottom lip), not by outlines. ── */
   .inst .win, #effects .inst .win, #log, #cardDetail, .rmid, .rband { background:linear-gradient(180deg, rgba(255,255,255,.045), transparent 45%), linear-gradient(180deg, #0c0e11, #06070a) !important; box-shadow:inset 0 1px 2px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.06) !important; }
   #mineBox canvas { border-color:#050607 !important; box-shadow:0 1px 0 rgba(255,255,255,.06); }
-  .recipe button.key, #pauseBtn, .rks, .go.pl { background:linear-gradient(180deg, #2a2e33, #1d2024) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 1px 0 rgba(0,0,0,.6), 0 2px 3px rgba(0,0,0,.35) !important; }
-  .key .face, #pauseBtn .face, .rks .face, .go.pl .face { background:#0a0b0d !important; box-shadow:inset 0 1px 2px rgba(0,0,0,.9) !important; }
+  .recipe button.key, :is(#pauseBtn, #restartBtn), .rks, .go.pl { background:linear-gradient(180deg, #2a2e33, #1d2024) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 1px 0 rgba(0,0,0,.6), 0 2px 3px rgba(0,0,0,.35) !important; }
+  .key .face, :is(#pauseBtn, #restartBtn) .face, .rks .face, .go.pl .face { background:#0a0b0d !important; box-shadow:inset 0 1px 2px rgba(0,0,0,.9) !important; }
   .recipe button.key kbd.k, .rks kbd.k, kbd.k { background:linear-gradient(180deg, #34383d, #25292d); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 1px 0 rgba(0,0,0,.6); }
   .key.ready { box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 1px 0 rgba(0,0,0,.6), 0 2px 3px rgba(0,0,0,.35); }
   .placard { box-shadow:inset 0 1px 0 rgba(0,0,0,.6), inset 0 -1px 0 rgba(255,255,255,.06), inset 1px 0 0 rgba(0,0,0,.4), inset -1px 0 0 rgba(255,255,255,.04) !important; }   /* an engraved groove, read by light */
@@ -591,10 +591,10 @@
   .tape .th { font:600 12px/1 var(--f-small); letter-spacing:.14em; color:#8b9196; border-bottom:1px solid rgba(255,255,255,.07); }
   .tape .ln span { font:600 12px/1.9 var(--f-small); letter-spacing:.1em; text-transform:uppercase; color:#8b9196; } .tape .ln i { border:0; }
   .tape .ln b { font:700 15px/1.9 var(--f-title); color:#fff; text-shadow:0 0 6px rgba(255,255,255,.25); }
-  /* the way out (2026-11-30): Restart shift on the pause screen, quieter than Resume; armed, it turns amber and asks again */
-  .go.pl.quiet { margin-top:4px; } .go.pl.quiet .face { min-width:190px; } .go.pl.quiet .face i:first-child { height:28px; font-size:13px; color:#b4babf; text-shadow:none; background:#14171a; }
-  .go.pl.quiet.armed .face i:first-child { color:#ffcf85; text-shadow:0 0 8px rgba(255,180,60,.55); background:rgba(255,180,60,.14); }
-  .go.pl.quiet.buffering .face i:first-child::after { color:#2a1700; background:radial-gradient(120% 140% at 50% 0%, #ffe4b5, var(--amber) 60%, #c98418); }
+  /* Restart on the Rover panel, beside Pause (2026-11-30): it asks once more, amber, then starts a new shift; gone in the Drift */
+  .pkeys { display:flex; gap:6px; } body.drifting #restartBtn { display:none !important; }
+  #restartBtn.armed .face { color:#ffcf85; text-shadow:0 0 8px rgba(255,180,60,.55); background:#1d1408 !important; } #restartBtn.armed .face small { color:#a8742e; }
+  #restartBtn .face b { font:inherit; display:grid; justify-items:center; } #restartBtn .face b span { grid-area:1/1; } #restartBtn .face b span + span, #restartBtn.armed .face b span:first-child { visibility:hidden; } #restartBtn.armed .face b span + span { visibility:visible; }   /* both words share one cell: arming never changes the key's width */
 </style>
 </head>
 <body class="intro">
@@ -633,7 +633,7 @@
         <div id="ingredients"></div>
       </div>
       <div class="box later" data-reveal="dig" id="rover">
-        <div class="phead"><h3>Rover panel</h3><button id="pauseBtn" class="later" data-reveal="started"><span class="face">Pause<small>Space</small></span></button></div>
+        <div class="phead"><h3>Rover panel</h3><span class="pkeys"><button id="restartBtn" class="later" data-reveal="started"><span class="face"><b><span>Restart</span><span>Sure?</span></b><small>N</small></span></button><button id="pauseBtn" class="later" data-reveal="started"><span class="face">Pause<small>Space</small></span></button></span></div>
         <div class="row" style="display:none"><span id="layerName">Regolith Prime</span><span id="crater" class="small"></span></div>   <!-- where you are: the shaft cam's header (2026-11-24) -->
         <div class="inst"><span class="eng">Depth</span><span class="win"><span id="depth">0 m</span></span></div>
         <div class="inst"><span class="eng">Drill samples</span><span class="win"><span id="samples">0</span></span></div>
@@ -2552,13 +2552,10 @@ function pause() {
     <div class="pstats">${[['Depth', depthNow() + '<small>m</small>'], ['Drill samples', s.samples], ['Field Guide', s.guide.length + '<small>/ ' + guideEntries().length + '</small>'], ['Shift', fmt(Math.floor(s.timeMs / 1000))]].map(([k, v]) => `<div class="inst"><span class="eng">${k}</span><span class="win"><span>${v}</span></span></div>`).join('')}</div>
     <p class="note">The Rock will wait. It has waited before.</p>
     <button id="resume" class="go pl"><span class="face"><i>Resume</i><i>Space</i></span></button>
-    <div class="pvol" id="pauseVol"><span class="eng">Radio volume</span><div class="rks"><kbd class="k">V</kbd><span class="face"><button class="rk" data-vol="1" aria-label="Quieter">−</button><button class="rk" data-vol="-1" aria-label="Louder">+</button></span></div><span class="lvl" id="pauseVolLvl">${VOLUMES[radio.vol].name}</span></div>
-    <button id="restart" class="go pl quiet"><span class="face"><i>Restart shift</i><i>N</i></span></button>`);   // where people look to change things
+    <div class="pvol" id="pauseVol"><span class="eng">Radio volume</span><div class="rks"><kbd class="k">V</kbd><span class="face"><button class="rk" data-vol="1" aria-label="Quieter">−</button><button class="rk" data-vol="-1" aria-label="Louder">+</button></span></div><span class="lvl" id="pauseVolLvl">${VOLUMES[radio.vol].name}</span></div>`);   // where people look to change things
   $('resume').onclick = () => buffer($('resume'), resume);
   document.querySelectorAll('#pauseVol button.rk').forEach(b => b.onclick = () => volumeKey(+b.dataset.vol));   // the same rocker as the radio's
-  const restart = () => { const b = $('restart'); if (!b.classList.contains('armed')) { b.classList.add('armed'); b.querySelector('.face i').textContent = 'Press N again'; b.querySelector('.face i + i').textContent = 'The shift is lost'; return; } buffer(b, newGame); };
-  $('restart').onclick = restart;
-  menuKeys = k => { if (k === ' ' || k === 'p' || k === 'Escape') buffer($('resume'), resume); else if (k === 'n' || k === 'N') restart(); };
+  menuKeys = k => { if (k === ' ' || k === 'p' || k === 'Escape') buffer($('resume'), resume); };
 }
 
 // Every timer is a timestamp, so freezing time means shifting them all by the time spent away
@@ -3208,7 +3205,7 @@ function hud() {
   const n = Math.min(target.length, Math.floor((performance.now() - typing.from) / 1000 * CONFIG.hint.typeCps)), tag = discoveryTag(target);
   if (tag) { const body = tag.body, m = Math.min(body.length, n); setHTML('hint', `<span class="tag ${tag.role}">${tag.label}</span>` + hintHTML(m < body.length ? body.slice(0, m) + '▌' : body)); }
   else setHTML('hint', hintHTML(n < target.length ? target.slice(0, n) + '▌' : target));
-  $('pauseBtn').disabled = !running;
+  $('pauseBtn').disabled = $('restartBtn').disabled = !running;
   setHTML('legend', [                                       // the key to the rock: each thing as it looks, a small plate in its role's colour
     '<span><i class="sw you"></i>You</span>',
     '<span><i class="sw rock"></i>Rock</span>',
@@ -3249,9 +3246,10 @@ addEventListener('keydown', e => {
   if (!$('start').classList.contains('hidden')) { if (k === 'Enter') { e.preventDefault(); buffer($('go'), newGame); } return; }
   if (menuKeys) { menuKeys(k); return; }
   if (s && s.drift && !s.drift.done) { if (k === 'Escape') endDrift(); const nd = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], a: [-1, 0], d: [1, 0], w: [0, -1], s: [0, 1] }[k]; if (nd) { s.drift.vx += nd[0] * CONFIG.drift.nudge; s.drift.vy += nd[1] * CONFIG.drift.nudge; e.preventDefault(); } if (DEV && k === ']') player.currentTime += 15; return; }   // developer mode: ] skips 15 s of the Drift   // the Drift: nothing to do but watch, or Esc
-  if (k === ' ' || k === 'p' || k === 'Escape') { pause(); return; }   // Space, P or Esc
+  if (k === ' ' || k === 'p' || k === 'Escape') { disarmRestart(); pause(); return; }   // Space, P or Esc
+  if (k === 'n') { restartKey(); return; }              // Restart: N, then N again
   if (DEV && k === 'o' && running) { startDrift(); return; }   // developer mode: O drifts off at once
-  if (DEV && k === 'n' && running) { say('Developer mode: skipped to the next layer.'); breakthrough(); return; }
+  if (DEV && k === 'l' && running) { say('Developer mode: skipped to the next layer.'); breakthrough(); return; }
   if (dirs[k]) {
     e.preventDefault();
     if (!running) return;
@@ -3284,6 +3282,13 @@ function buffer(btn, fn) {
 }
 $('go').onclick = () => buffer($('go'), newGame);
 $('pauseBtn').onclick = pause;
+function restartKey() {   // first press arms it, a second within 3 s starts a new shift
+  const b = $('restartBtn'); if (!running || (s && s.drift)) return;
+  if (!b.classList.contains('armed')) { b.classList.add('armed'); clearTimeout(restartKey.t); restartKey.t = setTimeout(disarmRestart, 3000); return; }
+  disarmRestart(); newGame();
+}
+function disarmRestart() { const b = $('restartBtn'); b.classList.remove('armed'); }
+$('restartBtn').onclick = restartKey;
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });   // a hidden tab pauses the shift (a screenshot or another window does not)
 // Fit the whole game to the window: never scroll, just scale down evenly on small screens.
 // Fit the whole game to the window, once. The size is measured for the fullest layout (every part of
@@ -3369,7 +3374,7 @@ const frameWatch = new ResizeObserver(es => es.forEach(e => { const b = e.target
 document.querySelectorAll('.box').forEach(b => { frameWatch.observe(b); const hd = b.querySelector('h3, .label'); if (hd) frameWatch.observe(hd); });
 
 // Developer mode, for building and testing only: open the game with ?dev in the address.
-// N skips to the next layer. Players never see it.
+// L skips to the next layer. Players never see it.
 const DEV = new URLSearchParams(location.search).has('dev');
 if (DEV) document.title = '[DEV] ' + document.title;
 
