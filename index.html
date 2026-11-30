@@ -613,6 +613,9 @@
   /* Prototype 5, layout C: Ingredients in the right column; the Rover panel full width, its readouts two by two; the dosage meter gets the room */
   #row2 { grid-template-columns:1fr; }
   #rover { display:grid; grid-template-columns:1fr 1fr; column-gap:28px; align-content:start; } #rover > .phead, #rover > .row, #rover > div:last-child { grid-column:1 / -1; }
+  /* the push-lights (Begin shift, Start digging, Resume, New game) a tad smaller, with more room above (Prototype 5, 2026-11-30) */
+  .go.pl .face { min-width:220px; } .go.pl .face i:first-child { height:30px; font-size:14px; } .go.pl .face i + i { height:20px; }
+  #start #goGlow { margin-top:40px; } :is(#resumeGlow, #loadGlow, #again) { margin-top:10px; }
 </style>
 </head>
 <body class="intro">
