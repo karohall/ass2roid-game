@@ -605,6 +605,11 @@
   :is(#loadGlow, #resumeGlow) { display:inline-flex; animation:goglow 1.8s ease-in-out infinite; } :is(#loadGlow, #resumeGlow):has(.go.pl.buffering) { animation:none !important; }
   :is(#loadGo, #resume).go.pl:not(.buffering) .face i:first-child { animation:plbreathe 1.8s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce) { :is(#loadGlow, #resumeGlow), :is(#loadGo, #resume).go.pl .face i:first-child { animation:none !important; } :is(#loadGlow, #resumeGlow) { filter:drop-shadow(0 0 8px rgba(255,180,60,.6)); } }
+  /* Prototype 5: the Milk+ menu tighter, and the dosage meter gets the height it gives back */
+  #wrap { grid-template-rows:var(--row1, auto) var(--row2, 230px) 130px; }
+  .recipe .name > .rt { margin-top:5px; padding-bottom:8px; } #recipes .ph.on { padding-bottom:8px; }
+  #milk .placard { padding-top:8px; padding-bottom:9px; } #milk #effects { margin-top:8px; }
+  body.fitting .placard .ph { display:block !important; }   /* CAUTION is measured too (it shares the placeholders' class, which hide while the page is measured) */
 </style>
 </head>
 <body class="intro">
@@ -3057,8 +3062,8 @@ const gSeg = (el, d, u, r0, r1) => { const [x0, y0] = gPt(d, u, r0), [x1, y1] = 
 const gU = m => (m - CONFIG.balance.min) / (CONFIG.balance.max - CONFIG.balance.min) * 2 - 1;   // the meter, as -1 (Stillness) … 1 (Frenzy)
 let gaugeFor = null;
 function buildGauge() {
-  const w = Math.round($('dosage').clientWidth) || GZ.w; GZ.w = w; Object.assign(GZ.main, { cx: Math.round(w / 2), cy: 300, R: 190 }); GZ.win.cx = w - 42;   // the dial right of centre, Next drink under the word
-  $('gauge').setAttribute('width', w); $('gauge').setAttribute('viewBox', `0 0 ${w} ${GZ.h}`);
+  const w = Math.round($('dosage').clientWidth) || GZ.w; GZ.w = w; GZ.h = Math.round($('dosage').clientHeight) || 230; const k = Math.min(1.35, GZ.h / 230); Object.assign(GZ.main, { cx: Math.round(w / 2), cy: 300, R: 190 }); GZ.win.cx = w - 42;   // the dial right of centre, Next drink under the word; the dial grows with its row, k (Prototype 5)
+  $('gauge').setAttribute('width', w); $('gauge').setAttribute('height', GZ.h); $('gauge').setAttribute('viewBox', `0 0 ${w} ${GZ.h}`);
   const M = GZ.main, tu = gU(tipAt()), bw = 16, rb = M.R - bw / 2 - 2;
   const ticks = (d, n, every, tl) => { let h = ''; for (let i = 0; i <= n; i++) { const u = i / n * 2 - 1, major = i % every === 0, [x0, y0] = gPt(d, u, d.R + 2), [x1, y1] = gPt(d, u, d.R + (major ? tl : tl / 2));
     h += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${major ? '#e1e4e6' : 'rgba(150,157,164,.55)'}" stroke-width="${major ? 2 : 1}"/>`; } return h; };
@@ -3069,8 +3074,9 @@ function buildGauge() {
   { const d = 5, inner = `M${8.5 + d} ${d} H${tab - d / 2} L${tab + 6 - d / 2} ${6.75 + d} H${w - d} V${GZ.h - 8.5 - d} L${w - 8.5 - d} ${GZ.h - d} H${d} V${8.5 + d} Z`;   // the panels' thickness: a rim, a sunken tray (2026-11-26)
     h += `<linearGradient id="grim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f969c"/><stop offset=".06" stop-color="#686f75"/><stop offset=".6" stop-color="#474d53"/><stop offset="1" stop-color="#15171a"/></linearGradient><linearGradient id="gtray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020304"/><stop offset=".12" stop-color="#090a0c"/><stop offset="1" stop-color="#0c0d10"/></linearGradient>`;
     h += `<defs><linearGradient id="gAlu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22262a"/><stop offset=".5" stop-color="#1b1e22"/><stop offset="1" stop-color="#17191c"/></linearGradient><linearGradient id="gGlass" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="${GZ.h}"><stop offset="0" stop-color="#0c0e11"/><stop offset="1" stop-color="#06070a"/></linearGradient><linearGradient id="gRefl" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="150"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".55" stop-color="#fff" stop-opacity=".015"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="gCover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2e33"/><stop offset=".35" stop-color="#202327"/><stop offset="1" stop-color="#1a1d20"/></linearGradient><filter id="gSh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter><clipPath id="gClip"><rect x="0" y="0" width="${w}" height="${GZ.h - 11}"/></clipPath></defs><path class="bez" d="${bez}" fill="url(#gAlu)" stroke="rgba(0,0,0,.6)" stroke-width="1"/>`; }   // realism (2026-11-27): matte aluminium lit from above
+  const dialFrom = h.length;   // from here to the shroud: the dial, scaled as one
   // the instrument (2026-11-26): a dial face behind the scale with a steel rim, inner and outer
-  { const rf = M.R - 6, wf = 140, a = 1.2;   // the rim clear of every word (2026-11-26)
+  { const rf = M.R - 6, wf = 140, a = Math.min(1.2, Math.asin(Math.min(1, (w / 2 - 6) / ((rf + wf / 2 + 3) * k))) * 180 / Math.PI / M.half);   // the rim clear of every word (2026-11-26), and inside the panel however big the dial   // the rim clear of every word (2026-11-26)
     h += `<path d="${gArc(M, -a, a, rf)}" stroke="url(#gGlass)" stroke-width="${wf}" fill="none"/><path d="${gArc(M, -a, a, rf)}" stroke="url(#gRefl)" stroke-width="${wf}" fill="none"/><path d="${gArc(M, -a, a, rf + wf / 2)}" stroke="url(#gbez)" stroke-width="2.5" fill="none"/><path d="${gArc(M, -a, a, rf + wf / 2 + 2)}" stroke="#050607" stroke-width="1.5" fill="none"/>`; }
   // the main dial
   h += `<path d="${gArc(M, -1, 1, M.R)}" stroke="rgba(150,157,164,.4)" stroke-width="2" fill="none"/><path d="${gArc(M, -1, 1, rb)}" stroke="rgba(150,157,164,.08)" stroke-width="${bw}" fill="none"/>`;
@@ -3086,6 +3092,7 @@ function buildGauge() {
   { const rs = M.R - 60, sy = M.cy - 120;
     h += `<defs><linearGradient id="gshroud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5056"/><stop offset=".08" stop-color="#2e3237"/><stop offset="1" stop-color="#17191c"/></linearGradient><radialGradient id="gscrew" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#d3d8dc"/><stop offset=".55" stop-color="#7c838a"/><stop offset="1" stop-color="#2a2e32"/></radialGradient></defs>`;
     h += `<linearGradient id="gAluU" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${GZ.h}"><stop offset="0" stop-color="#22262a"/><stop offset=".5" stop-color="#1b1e22"/><stop offset="1" stop-color="#17191c"/></linearGradient><circle cx="${M.cx}" cy="${M.cy}" r="${rs}" fill="url(#gAluU)"/><path d="${gArc(M, -1.2, 1.2, rs)}" fill="none" stroke="rgba(0,0,0,.65)" stroke-width="1.5"/><path d="${gArc(M, -1.2, 1.2, rs - 1.5)}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>`;   // the dial is a window cut into the aluminium: below it, the panel's own metal hides the needle's pivot; no cover, nothing cut off (2026-11-27)
+    h = h.slice(0, dialFrom) + `<g transform="translate(${(M.cx * (1 - k)).toFixed(2)} ${(GZ.h - 230 * k).toFixed(2)}) scale(${k.toFixed(4)})">` + h.slice(dialFrom) + '</g>';
     h += `<line x1="0" x2="${w}" y1="${GZ.h - 1}" y2="${GZ.h - 1}" stroke="rgba(0,0,0,.7)" stroke-width="1.5"/><path d="M8.5 .75 H${tab} L${tab + 6} 6.75 H${w - .75}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/>`;   // the panel's bottom edge across the cover; its top edge catching the light
   }
   // (the big word readout is gone, 2026-11-17: the scale's own words light up instead)
@@ -3101,7 +3108,7 @@ function buildGauge() {
     else if (d.in) h += txt(k + 'read', d.cx, d.cy + 5, 15, '#5f656b', 700, 'Chakra Petch') + txt(k + 'sub', d.cx, d.cy + 19, 11, '#34e6ff', 600, 'IBM Plex Sans') + lab(d.cy + d.R + 18);
     else h += `<circle cx="${d.cx}" cy="${d.cy}" r="7" fill="#15171a" stroke="rgba(150,157,164,.35)"/>` + txt(k + 'read', d.cx, ry, d.R > 36 ? 16 : 14, '#5f656b', 700, 'Chakra Petch') + lab(ry + 20) + txt(k + 'sub', d.cx, ry + 37, 11, '#34e6ff', 600, 'IBM Plex Sans');
   }
-  $('gauge').innerHTML = h; gaugeFor = tipAt() + '/' + w;
+  $('gauge').innerHTML = h; gaugeFor = tipAt() + '/' + w + '/' + GZ.h;
 }
 // The needle's weight (2026-11-26): a spring toward the meter, nearly fully damped: it has weight, no bounce. No tremble (it read as spasms, 2026-11-26).
 const needle = { x: null, v: 0, at: 0 };
@@ -3112,7 +3119,7 @@ function needleU(target) {
   return needle.x;
 }
 function drawGaugeMeter(t) {
-  if (gaugeFor !== tipAt() + '/' + Math.round($('dosage').clientWidth || GZ.w)) buildGauge();
+  if (gaugeFor !== tipAt() + '/' + Math.round($('dosage').clientWidth || GZ.w) + '/' + (Math.round($('dosage').clientHeight) || 230)) buildGauge();
   const G = $('gauge'), M = GZ.main, u = gU(testMeter(s.meter)), st = frenzy() ? 'frenzy' : stillness() || s.drift ? 'still' : null, col = st === 'frenzy' ? '#ffb43c' : st === 'still' ? '#8fa6c4' : '#34e6ff';
   const q = c => G.querySelector('.' + c), attr = (el, k, v) => { v = String(v); if (el.getAttribute(k) !== v) el.setAttribute(k, v); }, put = (el, v) => { if (el.textContent !== v) el.textContent = v; };
   const lvl = Math.max(0, Math.min(4, Math.floor((u + 1) / 2 * 5 - 1e-9)));
@@ -3305,8 +3312,10 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 const LONGEST_HINT = 'Frenzy and Stillness are documented. Certain strata are only accessible in these states. The Foundation does not endorse them. The Foundation has noted their usefulness.';
 // The meter reaches under the Milk+ column: it must start below the column's end, with every row the menu can grow
 // (Candygirl included). Measured with them all shown, at the page's own scale.
-let panel2Need = 0;                                         // the right column's height with the longest card (fit() measures it)
+let panel2Need = 0; const MID_ROWS = 903;   // the middle column's two rows, Milk+ and the meter, as tall as in Prototype 4: what the menu gives back, the meter gets
+                                        // the right column's height with the longest card (fit() measures it)
 function placeMeter() {
+  $('row2').style.minHeight = '';
   const rows = [...document.querySelectorAll('#panel .later:not(.shown), #stage .later:not(.shown)')], saved = [];
   const put = (el, t) => { if (el) { saved.push([el, el.innerHTML]); el.innerHTML = t; } };   // HTML both ways: rows hold tiles
   // The worst case: every ingredient known (full names wrap), the longest effects line, every row shown.
@@ -3317,11 +3326,13 @@ function placeMeter() {
   rows.forEach(el => el.classList.add('shown')); document.body.classList.add('fitting');
   const row1 = Math.max($('panel').offsetHeight, panel2Need - 240), w = $('wrap');   // the right column has rows 1 and 2
   w.style.setProperty('--row1', row1 + 'px');
+  const row2 = Math.max(230, MID_ROWS - row1, panel2Need - row1 - 10); w.style.setProperty('--row2', row2 + 'px');   // the dosage meter takes the height the Milk+ menu gives back (Prototype 5)
+  $('row2').style.minHeight = $('row2').offsetHeight + 'px';   // Ingredients and the Rover panel keep their fullest height: rows still to come wait there, not in the Milk+ menu
   // The mining window fills the left column: as tall as the rows beside it, less the hint and the legend under it (whose height depends on its width: settle in a few passes).
   for (let i = 0; i < 4; i++) {
     const tab = $('camTab'), tabH = tab.offsetHeight ? tab.offsetHeight + 7 : 0, fixed = $('stage').offsetHeight - $('c').offsetHeight + 2;   /* everything in the column but the picture, measured (2026-11-27: the hint got a plate) */   /* the Shaft cam tab above it, too */
     $('stage').style.setProperty('--tabH', tabH + 'px');   /* the overlays start under the tab, on the mine itself */
-    w.style.setProperty('--cvk', Math.max(1, Math.min(1.6, (row1 + 380 - fixed) / cv.height)).toFixed(4));
+    w.style.setProperty('--cvk', Math.max(1, Math.min(1.6, (row1 + row2 + 150 - fixed) / cv.height)).toFixed(4));
   }
   rows.forEach(el => el.classList.remove('shown')); saved.forEach(([el, t]) => el.innerHTML = t);
   $('hint').innerHTML = hint0;
