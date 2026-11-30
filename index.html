@@ -591,6 +591,10 @@
   .tape .th { font:600 12px/1 var(--f-small); letter-spacing:.14em; color:#8b9196; border-bottom:1px solid rgba(255,255,255,.07); }
   .tape .ln span { font:600 12px/1.9 var(--f-small); letter-spacing:.1em; text-transform:uppercase; color:#8b9196; } .tape .ln i { border:0; }
   .tape .ln b { font:700 15px/1.9 var(--f-title); color:#fff; text-shadow:0 0 6px rgba(255,255,255,.25); }
+  /* the way out (2026-11-30): Restart shift on the pause screen, quieter than Resume; armed, it turns amber and asks again */
+  .go.pl.quiet { margin-top:4px; } .go.pl.quiet .face { min-width:190px; } .go.pl.quiet .face i:first-child { height:28px; font-size:13px; color:#b4babf; text-shadow:none; background:#14171a; }
+  .go.pl.quiet.armed .face i:first-child { color:#ffcf85; text-shadow:0 0 8px rgba(255,180,60,.55); background:rgba(255,180,60,.14); }
+  .go.pl.quiet.buffering .face i:first-child::after { color:#2a1700; background:radial-gradient(120% 140% at 50% 0%, #ffe4b5, var(--amber) 60%, #c98418); }
 </style>
 </head>
 <body class="intro">
@@ -2193,7 +2197,7 @@ function driftRadio(slide) {
   const w0 = rb.offsetWidth, l0 = rb.offsetLeft, t0 = rb.offsetTop, cvb = st.offsetTop + cv.offsetTop + cv.offsetHeight;
   rb.style.width = w0 + 'px'; void rb.offsetWidth;
   const x1 = (cr.left - W.left) / k + 1, w1 = ((pr.right - cr.left) / k - 2) + 'px';   // the Drift window's own edges: the picture's, not the frame's (2026-11-27)
-  if (slide) { const tr = 'translate 5s ease-in-out 5s, transform 2.5s ease 9.5s'; rb.style.transition = tr; clearTimeout(driftRadio.t); driftRadio.t = setTimeout(() => { rb.style.transition = tr + ', width .8s ease'; rb.style.width = w1; }, 12000); }   // it slides at its own width, then widens once under the window (2026-11-30: widened first, it reached across the Field Guide while sliding)
+  if (slide) { const tr = 'translate 5s ease-in-out 5s, transform 2s ease 16s'; rb.style.transition = tr; clearTimeout(driftRadio.t); driftRadio.t = setTimeout(() => { rb.style.transition = tr + ', width .8s ease'; rb.style.width = w1; }, 18000); }   // it slides at its own width, then widens once under the window (2026-11-30: widened first, it reached across the Field Guide while sliding)
   else rb.style.width = w1;
   rb.style.translate = `${x1 - l0}px 0`; rb.style.transform = `translateY(${(cr.bottom - W.top) / k + 10 - t0}px)`;   // sideways (translate) clears the Field Guide column before it rises (transform)
 }
@@ -2330,7 +2334,7 @@ function startDrift() {
   radio.on = 'oddity'; radio.since = radio.clock;
   document.body.classList.add('drifting', 'wide', 'drifted');
   // The radio slides under the drift window as it grows, so the two line up as one square (2026-11-17).
-  driftRadio(true); setTimeout(() => { if (s.drift && !s.drift.done) driftRadio(false); }, 11500);   // slides in; then set again, in case the layout moved meanwhile
+  driftRadio(true); setTimeout(() => { if (s.drift && !s.drift.done) driftRadio(false); }, 19000);   // slides in; then set again, in case the layout moved meanwhile
   setTimeout(() => { if (s.drift) { say('Calm, on top of Stillness. The shaft lets go.'); unlock('state_drift'); } }, 1500);   // the log and the Field Guide a moment later: the first frame of the Drift only has to begin it
 }
 
@@ -2502,7 +2506,7 @@ function drawDrift() {
   if (sun > 0) {
     const sunY = H0 + 90 - (H0 * .42 + 90) * sun;
     ctx.save(); ctx.globalCompositeOperation = 'screen';
-    if (d.dawn) { ctx.globalAlpha = sun * .5; ctx.drawImage(d.dawn, -280, H0 - d.dawn.height + 40 + (1 - sun) * 300); }   // the dawn: the sky washes peach, rose, lilac and blue from below, blending
+    if (d.dawn) { ctx.globalAlpha = sun * .5; ctx.drawImage(d.dawn, W0 / 2 - 660, H0 + 40 - 686 + (1 - sun) * 300, 1320, 686); }   // the dawn: the sky washes peach, rose, lilac and blue from below, blending
     ctx.globalAlpha = 1;
     const R1 = 220 + 760 * sun, hz = ctx.createRadialGradient(cx, sunY, 0, cx, sunY, R1);   // round 9: one big glow, no point of light
     hz.addColorStop(0, `rgba(255,246,232,${.72 * sun})`); hz.addColorStop(.12, `rgba(255,236,214,${.5 * sun})`); hz.addColorStop(.35, `rgba(240,216,226,${.22 * sun})`);
@@ -2548,10 +2552,13 @@ function pause() {
     <div class="pstats">${[['Depth', depthNow() + '<small>m</small>'], ['Drill samples', s.samples], ['Field Guide', s.guide.length + '<small>/ ' + guideEntries().length + '</small>'], ['Shift', fmt(Math.floor(s.timeMs / 1000))]].map(([k, v]) => `<div class="inst"><span class="eng">${k}</span><span class="win"><span>${v}</span></span></div>`).join('')}</div>
     <p class="note">The Rock will wait. It has waited before.</p>
     <button id="resume" class="go pl"><span class="face"><i>Resume</i><i>Space</i></span></button>
-    <div class="pvol" id="pauseVol"><span class="eng">Radio volume</span><div class="rks"><kbd class="k">V</kbd><span class="face"><button class="rk" data-vol="1" aria-label="Quieter">−</button><button class="rk" data-vol="-1" aria-label="Louder">+</button></span></div><span class="lvl" id="pauseVolLvl">${VOLUMES[radio.vol].name}</span></div>`);   // where people look to change things
+    <div class="pvol" id="pauseVol"><span class="eng">Radio volume</span><div class="rks"><kbd class="k">V</kbd><span class="face"><button class="rk" data-vol="1" aria-label="Quieter">−</button><button class="rk" data-vol="-1" aria-label="Louder">+</button></span></div><span class="lvl" id="pauseVolLvl">${VOLUMES[radio.vol].name}</span></div>
+    <button id="restart" class="go pl quiet"><span class="face"><i>Restart shift</i><i>N</i></span></button>`);   // where people look to change things
   $('resume').onclick = () => buffer($('resume'), resume);
   document.querySelectorAll('#pauseVol button.rk').forEach(b => b.onclick = () => volumeKey(+b.dataset.vol));   // the same rocker as the radio's
-  menuKeys = k => { if (k === ' ' || k === 'p' || k === 'Escape') buffer($('resume'), resume); };
+  const restart = () => { const b = $('restart'); if (!b.classList.contains('armed')) { b.classList.add('armed'); b.querySelector('.face i').textContent = 'Press N again'; b.querySelector('.face i + i').textContent = 'The shift is lost'; return; } buffer(b, newGame); };
+  $('restart').onclick = restart;
+  menuKeys = k => { if (k === ' ' || k === 'p' || k === 'Escape') buffer($('resume'), resume); else if (k === 'n' || k === 'N') restart(); };
 }
 
 // Every timer is a timestamp, so freezing time means shifting them all by the time spent away
