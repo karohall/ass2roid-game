@@ -593,6 +593,14 @@
   .tape .ln b { font:700 15px/1.9 var(--f-title); color:#fff; text-shadow:0 0 6px rgba(255,255,255,.25); }
   /* Restart on the Rover panel, beside Pause (2026-11-30): one press starts a new shift (the user: one press out); gone in the Drift */
   .pkeys { display:flex; gap:6px; } body.drifting #restartBtn { display:none !important; }
+  /* the Milk+ menu even (Prototype 5, 2026-11-30): side by side, two drinks share their rows: names level, descriptions level, recipes level, whatever wraps */
+  #recipes { row-gap:0; }
+  .recipe { grid-row:span 3; grid-template-rows:subgrid; row-gap:0; }
+  .recipe .name { display:contents; }
+  .recipe .name > b { grid-area:1 / 1; } .recipe .name > .does { grid-area:2 / 1; align-self:start; } .recipe .name > .rt { grid-area:3 / 1; align-self:start; padding-bottom:14px; }
+  .recipe button.key { grid-column:2; grid-row:1 / span 3; align-self:start; }
+  .recipe .name > b + br + .rt { grid-area:2 / 1; }   /* the secret menu has no description line: its recipe sits right under the name */
+  #recipes .ph.on { grid-row:span 3; padding-bottom:14px; }
 </style>
 </head>
 <body class="intro">
