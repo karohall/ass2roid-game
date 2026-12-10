@@ -315,24 +315,41 @@ The song ending ends the Drift: CONTACT LOST. Esc still ends it early. The canva
 
 ## Licence log
 
+Checked against the files the game ships on 2026-12-10. Every song, jingle and ad was made in Suno and downloaded while subscribed to Pro (confirmed by the user, 2026-12-10), so all are cleared for commercial use, with no attribution required.
+
 | # | Title | Station | Source (tool / composer / library) | Licence / plan | Commercial use OK? | Attribution needed | File | Date added |
 |---|-------|---------|-------------------------------------|----------------|--------------------|--------------------|------|------------|
-| 1 | Down in the Shaft | The Pump Zone | Suno | Pro: song assigned to you | Yes, once downloaded | Not required | | |
-| 2 | Hard Hat, Hard Body | The Pump Zone | Suno | Pro: song assigned to you | Yes, once downloaded | Not required | | |
-| 3 | Ex Profundo | Void FM | Suno | Pro: song assigned to you | Yes, once downloaded | Not required | | |
-| 4 | The You Show | Space oddities | Suno | Pro: song assigned to you | Yes, once downloaded | Not required | | |
-| 5 | I Dig You (All Night Long) | Disco Gravitas | Suno | Pro: song assigned to you | Yes, once downloaded | Not required | | |
-| 6 | Amore Orbitale | Disco Gravitas | Suno | Pro: song assigned to you | Yes, once downloaded | Not required | | |
-| 7 | Dolce de Leche+ | Disco Gravitas | Suno | Pro: song assigned to you | Yes, once downloaded | Not required | | |
+| 1 | Down in the Shaft | The Pump Zone | Suno | Pro: song assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/The Pump Zone/The Pump Zone Down In The Shaft.mp3 | 2026-11-12 |
+| 2 | Hard Hat, Hard Body | The Pump Zone | Suno | Pro: song assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/The Pump Zone/The Pump Zone Hard Hat, Hard Body.mp3 | 2026-11-18 |
+| 3 | In Profundum Imus (Ex Profundo) (logged first as Ex Profundo) | Void FM | Suno | Pro: song assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Void FM/Void FM In Profundum Imus (Ex Profundo).mp3 | 2026-11-12 |
+| 4 | ~~The You Show~~ (not in the game since 2026-11-18: Stella's Show replaced it in the Drift) | Space oddities | Suno | Pro: song assigned to you | Yes (downloaded on Pro) | Not required | not shipped | — |
+| 5 | Ti Sento nel Profondo (I Dig You) (logged first as I Dig You (All Night Long)) | Disco Gravitas | Suno | Pro: song assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Disco Gravitas/Disco Gravitas Ti Sento nel Profondo (I Dig You).mp3 | 2026-11-12 |
+| 6 | Amore Orbitale | Disco Gravitas | Suno | Pro: song assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Disco Gravitas/Disco Gravitas Amore Orbitale.mp3 | 2026-11-12 |
+| 7 | Dolce de Leche+ | Disco Gravitas | Suno | Pro: song assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Disco Gravitas/Disco Gravitas Dolce de Leche Plus.mp3 | 2026-11-12 |
 | 8 | Candygirl (Asylum Mix) | The Pump Zone (secret menu) | Suno | Pro | Yes (made on Pro) | No | audio/Radio/The Pump Zone/Candygirl (Asylum Mix).mp3 | 2026-11-14 |
-| 9 | Presslufthammerherz | The Pump Zone | Suno | Pro: song assigned to you | Yes, once downloaded | Not required | audio/Radio/The Pump Zone/The Pump Zone Presslufthammerherz.mp3 | 2026-11-12 |
-| 10 | Drill Instructor (was Sergeant Rock) | The Pump Zone | Suno | Pro: song assigned to you | Yes, once downloaded | Not required | audio/Radio/The Pump Zone/The Pump Zone Drill Instructor.mp3 | 2026-11-13 |
-| 11 | Kármán Lines (Extended Mix) | Void FM | Suno | Pro: song assigned to you | Yes, once downloaded | Not required | audio/Radio/Void FM/Void FM Kármán Lines (Extended Mix).mp3 | 2026-10-23 |
-| 12 | Stella Solaris | Void FM | Suno | Pro: song assigned to you | Yes, once downloaded | Not required | audio/Radio/Void FM/Void FM Stella Solaris.mp3 | 2026-11-13 |
-| 13 | Alea Iacta Est | Void FM | Suno | Pro: song assigned to you | Yes, once downloaded | Not required | audio/Radio/Void FM/Void FM Alea Iacta Est.mp3 | 2026-11-14 |
-| 14 | Testarocca | Tape (the rover's own) | Suno | Pro: song assigned to you | Yes, once downloaded | Not required | audio/Radio/Tape/Testarocca.mp3 | 2026-11-14 |
+| 9 | Presslufthammerherz | The Pump Zone | Suno | Pro: song assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/The Pump Zone/The Pump Zone Presslufthammerherz.mp3 | 2026-11-12 |
+| 10 | Drill Instructor (was Sergeant Rock) | The Pump Zone | Suno | Pro: song assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/The Pump Zone/The Pump Zone Drill Instructor.mp3 | 2026-11-12 |
+| 11 | Kármán Lines (Extended Mix) | Void FM | Suno | Pro: song assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Void FM/Void FM Kármán Lines (Extended Mix).mp3 | 2026-10-23 |
+| 12 | Stella Solaris (the Drift's song; its file is named Stella's Show) | Space oddities (the Drift) | Suno | Pro: song assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Space oddities/Stella's Show.mp3 | 2026-11-13 |
+| 13 | Alea Iacta Est | Void FM | Suno | Pro: song assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Void FM/Void FM Alea Iacta Est.mp3 | 2026-11-14 |
+| 14 | Testarocca | Tape (the rover's own) | Suno | Pro: song assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Tape/Testarocca.mp3 | 2026-11-14 |
+| 15 | Latte acidico, doppio+ | Disco Gravitas (secret menu: plays while Doppio+ lasts) | Suno | Pro: song assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Disco Gravitas/Disco Gravitas Latte acidico, doppio+.mp3 | 2026-11-18 |
+| 17 | Näsa Big Space Commercial | Näsa – Big Space™ (ad break) | Suno | Pro: assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Näsa Big Space/Näsa Big Space Commercial.mp3 | 2026-11-18 |
+| 18 | Näsa Big Space, short interlude | Näsa – Big Space™ (ad break) | Suno | Pro: assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Näsa Big Space/Näsa Big Space - short interlude.mp3 | 2026-11-18 |
+| 19 | Jingle: Stasera, the stars are ours | Disco Gravitas | Suno | Pro: assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Disco Gravitas/Disco Gravitas jingle 1 - Stasera, the stars are ours.mp3 | 2026-11-18 |
+| 20 | Jingle: hard muscles, hard rock | The Pump Zone | Suno | Pro: assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/The Pump Zone/radio jingles/hard muscles, hard rock.mp3 | 2026-11-18 |
+| 21 | Jingle: hard rock heavy ore | The Pump Zone | Suno | Pro: assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/The Pump Zone/radio jingles/hard rock heavy ore.mp3 | 2026-11-18 |
+| 22 | Jingle: kein schmerz, kein erz | The Pump Zone | Suno | Pro: assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/The Pump Zone/radio jingles/kein schmerz, kein erz.mp3 | 2026-11-18 |
+| 23 | Jingle: milk+ ad | The Pump Zone | Suno | Pro: assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/The Pump Zone/radio jingles/milk+ ad.mp3 | 2026-11-18 |
+| 24 | Jingle: 108.1 | Void FM | Suno | Pro: assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Void FM/jingles/108.1.mp3 | 2026-11-18 |
+| 25 | Jingle: dying stars shine brighter | Void FM | Suno | Pro: assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Void FM/jingles/dying stars shine brighter.mp3 | 2026-11-18 |
+| 26 | Jingle: golden record | Void FM | Suno | Pro: assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Void FM/jingles/golden record.mp3 | 2026-11-18 |
+| 27 | Jingle: in space no one can hear you cry | Void FM | Suno | Pro: assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Void FM/jingles/in space no one can hear you cry.mp3 | 2026-11-18 |
+| 28 | Jingle: welcome to the never-ending show | Void FM | Suno | Pro: assigned to you | Yes (downloaded on Pro) | Not required | audio/Radio/Void FM/jingles/welcome to the never-ending show.mp3 | 2026-11-18 |
 
 ## DJ voice log
+
+**Not shipped since 2026-12-10.** The DJ voices are switched off in the game (CONFIG.radio.voices, off since 2026-11-17), so the itch build leaves their files out: Coach Rocky (both folders), the Broadcaster and Rocky Giovanni. The rows below stay as the record; log Rocky Giovanni's nine clips and fill in the settings before the voices ever come back.
 
 | # | Station | Line | ElevenLabs voice | Settings | File | Date added |
 |---|---------|------|------------------|----------|------|------------|
