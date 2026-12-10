@@ -616,6 +616,14 @@
   /* the push-lights (Begin shift, Start digging, Resume, New game) a tad smaller, with more room above (Prototype 5, 2026-11-30) */
   .go.pl .face { min-width:220px; } .go.pl .face i:first-child { height:30px; font-size:14px; } .go.pl .face i + i { height:20px; }
   #start #goGlow { margin-top:40px; } :is(#resumeGlow, #loadGlow, #again) { margin-top:10px; }
+  /* playtest 2026-12-10 */
+  #hint kbd.hk { min-width:24px; height:24px; padding:0 6px; margin:0 2px; vertical-align:0; font:700 14px/1 var(--f-title) !important; color:#06262d !important; background:var(--fluo) !important; border-radius:3px; box-shadow:0 0 0 1px rgba(0,0,0,.55), 0 0 10px rgba(var(--fluo-rgb),.5) !important; }   /* the key to press, lit: what to do now */
+  .box h3, #camTab h3, #dosage .dzplate, .hplate { font-size:13px !important; font-weight:600 !important; letter-spacing:.2em !important; color:#aab1b8; }
+  body.shiftOn .box h3, body.shiftOn #camTab h3, body.shiftOn #dosage .dzplate, body.shiftOn .hplate { color:#eef1f3; }   /* the panel names, backlit: clearly lit during the shift */
+  #guide .slot.found.secret-jizz { color:var(--jizz); font-weight:600; background:linear-gradient(180deg, rgba(185,211,240,.22), rgba(185,211,240,.08)); box-shadow:inset 0 0 0 1px rgba(185,211,240,.6), 0 0 12px rgba(185,211,240,.28); clip-path:none; }
+  #guide .slot.found.secret-candy { color:var(--candy); font-weight:600; background:linear-gradient(180deg, rgba(242,184,214,.22), rgba(242,184,214,.08)); box-shadow:inset 0 0 0 1px rgba(242,184,214,.6), 0 0 12px rgba(242,184,214,.28); clip-path:none; }
+  .recipe[data-reveal="recipe_jizz"] .name > b { color:var(--jizz) !important; text-shadow:0 0 8px rgba(185,211,240,.55); } .recipe[data-reveal="recipe_candy"] .name > b { color:var(--candy) !important; text-shadow:0 0 8px rgba(242,184,214,.55); }
+  .recipe[data-reveal="recipe_jizz"] .name > b::after, .recipe[data-reveal="recipe_candy"] .name > b::after { content:'Secret'; margin-left:8px; padding:2px 5px; white-space:nowrap; font:600 10px/1 var(--f-small); letter-spacing:.12em; color:inherit; text-shadow:none; box-shadow:inset 0 0 0 1px currentColor; border-radius:2px; }   /* found: say so, in its own colour */
 </style>
 </head>
 <body class="intro">
@@ -1263,9 +1271,12 @@ const FIND = {
   graffiti4: (c, x, y) => { plate(c, x, y, COL.steel); spray(c, x, y, COL.concrete, c => {   // a second tag: a crown over a wavy underline, a drip: Doppio+'s "DUO DI WHEY…"
       c.moveTo(10, 21); c.lineTo(12.5, 12); c.lineTo(16.5, 18); c.lineTo(20, 9.5); c.lineTo(23.5, 18); c.lineTo(27.5, 12); c.lineTo(30, 21); c.lineTo(10, 21);
       c.moveTo(9, 26.5); c.quadraticCurveTo(14.5, 23, 20, 26.5); c.quadraticCurveTo(25.5, 30, 31, 26); c.moveTo(16.5, 21); c.lineTo(16.5, 24); }, [[16.5, 25, 1.2], [31.5, 24, 1.3]]); },
-  graffiti3: (c, x, y) => { plate(c, x, y, COL.steel); spray(c, x, y, COL.concrete, c => {   // a heart, sprayed, one drip: Doppio+'s "…UNA DI POWDER."
-      c.moveTo(20, 29); c.bezierCurveTo(10, 22.5, 9, 13, 15, 12); c.bezierCurveTo(18, 11.5, 20, 14, 20, 16.5); c.bezierCurveTo(20, 14, 22, 11.5, 25, 12); c.bezierCurveTo(31, 13, 30, 22.5, 20, 29);
-      c.moveTo(20, 29); c.lineTo(20, 32.5); }, [[20, 33.5, 1.2]]); },
+  graffiti3: (c, x, y) => { plate(c, x, y, COL.steel); spray(c, x, y, COL.concrete, c => {   // a heart, street style: angular, an arrow shot through, the drip off the left lobe: Doppio+'s "…UNA DI POWDER." (playtest 2026-12-10: the round one had a stub on its point)
+      c.moveTo(20, 31); c.lineTo(8.5, 19.5); c.lineTo(9.5, 12.5); c.lineTo(14.5, 9.5); c.lineTo(20, 14.5); c.lineTo(25.5, 9.5); c.lineTo(30.5, 12.5); c.lineTo(31.5, 19.5); c.lineTo(20, 31);
+      c.moveTo(11.5, 13.5); c.lineTo(14, 12);
+      c.moveTo(5, 31); c.lineTo(34.5, 8.5); c.moveTo(29.5, 8.8); c.lineTo(34.5, 8.5); c.lineTo(33.5, 13.5);
+      c.moveTo(5, 31); c.lineTo(4.5, 27); c.moveTo(5, 31); c.lineTo(9, 31.5);
+      c.moveTo(9.5, 20.5); c.lineTo(9.5, 26); }, [[9.5, 27, 1.2], [29.5, 24, 1]]); },
   graffiti2: (c, x, y) => { plate(c, x, y, COL.steel); const pts = [0, 1, 2, 3, 4, 5].map(k => { const a = (-90 + 144 * k) * Math.PI / 180; return [20 + 10.5 * Math.cos(a), 20 + 10.5 * Math.sin(a)]; });   // a star, scrawled, dripping
     spray(c, x, y, COL.concrete, c => { c.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < 6; k++) c.lineTo(pts[k][0], pts[k][1]); c.lineTo(pts[1][0] + 2, pts[1][1] + 1.5);
       c.moveTo(pts[2][0], pts[2][1]); c.lineTo(pts[2][0], pts[2][1] + 4); c.moveTo(pts[3][0], pts[3][1]); c.lineTo(pts[3][0], pts[3][1] + 2.5); }, [[pts[2][0], pts[2][1] + 5, 1.2], [pts[3][0], pts[3][1] + 3.5, 1.1]]); },
@@ -1274,7 +1285,8 @@ const FIND = {
     const gr = c.createLinearGradient(0, Y + g0, 0, Y + T - g0); [[0, '#f6f7fb'], [.22, '#c9cbd6'], [.48, '#8d90a0'], [.62, '#e9eaf2'], [.8, '#a7aab8'], [1, '#d8d9e3']].forEach(([o, v]) => gr.addColorStop(o, v));
     c.fillStyle = gr; c.fillRect(X + g0, Y + g0, T - 2 * g0, T - 2 * g0); c.fillStyle = 'rgba(255,255,255,.7)'; c.fillRect(X + g0, Y + g0, T - 2 * g0, 1.5); c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(X + g0, Y + T - g0 - 2, T - 2 * g0, 2);
     c.fillStyle = 'rgba(255,255,255,.5)'; c.fillRect(X + g0, Y + g0, 1.5, T - 2 * g0); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(X + T - g0 - 1.5, Y + g0, 1.5, T - 2 * g0);
-    c.save(); c.fillStyle = '#0000dd'; c.font = '700 30px "IBM Plex Sans", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText('™', X + T / 2, Y + T * .8);   // big enough to read (2026-11-26: it was 16 px, a speck) c.restore();
+    c.save(); c.fillStyle = '#0000dd'; c.font = '700 24px "IBM Plex Sans", sans-serif'; c.textAlign = 'right'; c.textBaseline = 'top'; c.fillText('™', X + T - 4, Y + 3); c.restore();   // ™ in the top right corner, like a stamp (playtest 2026-12-10)
+    // 2026-12-10: the restore above was once swallowed by a comment: the camera's translate then piled up frame on frame wherever chrome was on screen (a smeared, repeating shaft, and lag that survived a restart)
   },
 };
 // The prospector: the block, outlined in ink, a glint on the visor. A headlamp on the crown in the dark.
@@ -1746,7 +1758,7 @@ function secretCard(key) {
   const known = Object.fromEntries(Object.entries(S.clues).map(([k, w]) => [k, s.clues[k] ? w : '█'.repeat(Math.max(1, w.length))]));
   const done = Object.keys(S.clues).every(k => s.clues[k]), name = key === 'candy' ? 'Candygirl' : 'Doppio+';
   const after = key === 'candy' ? ` For ${CONFIG.candy.durationMs / 1000} seconds, ↑ runs you up the tunnel.` : ` For ${CONFIG.jizz.durationMs / 1000} seconds, every shake makes two bottles. Doubles, darling.`;
-  return { id: S.id, cat: 'Secret menu', label: found ? name : '█'.repeat(name.length), title: found ? name : 'Secret menu',
+  return { id: S.id, cat: 'Secret menu', role: found ? (key === 'candy' ? 'candy' : 'jizz') : '', label: found ? name : '█'.repeat(name.length), title: found ? name : 'Secret menu',
     body: S.text(known) + (found ? after : done ? ' Not endorsed by the Foundation.' : '<br><i>Redacted. Some of it is written in the rock.</i>') };
 }
 function clue(k, line) {
@@ -1845,7 +1857,7 @@ function renderGuide() {
     if (e.art) continue;                                    // artefacts live in the archive cabinet, below
     if (e.cat !== cat) { cat = e.cat; html += `<div class="cat">${cat}</div>`; }
     const found = s.guide.includes(e.id);
-    html += `<div class="slot ${found ? 'found' : 'locked'} ${selCard === e.id ? 'sel' : ''}" data-id="${e.id}">${found ? e.label : '?'}</div>`;
+    html += `<div class="slot ${found ? 'found' : 'locked'} ${found && e.role ? 'secret-' + e.role : ''} ${selCard === e.id ? 'sel' : ''}" data-id="${e.id}">${found ? e.label : '?'}</div>`;
   }
   // The archive cabinet: a drawer of numbered tiles, gaps and all.
   const arts = CONFIG.artefacts, found = arts.filter(a => !a.withdrawn && s.guide.includes(a.id)).length, total = arts.filter(a => !a.withdrawn).length;
@@ -2714,6 +2726,7 @@ function update(dt) {
 function draw() {
   const L = layer();
   if (rockFor !== g) buildRock();                            // a new layer: draw its rock once
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';   // a clean canvas every frame (2026-12-10)
   ctx.fillStyle = COL.air; ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.save();
   ctx.translate(0, -cam * T);
@@ -3045,6 +3058,8 @@ function hintHTML(t) {
   const open = (esc.split(EM).length - 1) - (esc.split(EM_END).length - 1);
   return esc.replaceAll(EM, '<span class="em">').replaceAll(EM_END, '</span>')
     .replace(/([Pp]ress) (\d|[A-Z](?![a-z])|↑|↓|←|→|Space|Enter)((?: again)?)/g, (m, p, k, a) => `${p} <kbd class="hk">${k}</kbd>${a}`)   // what to do: the key, drawn as a key
+    .replace(/(^|[\s(])([↑↓←→])(?=[\s.,)]|$)/g, (m, b, k) => `${b}<kbd class="hk">${k}</kbd>`)   // an arrow anywhere is a key too (playtest 2026-12-10)
+    .replace(/\b(with|for) (\d)\b(?!\s*(?:seconds|%|m\b))/g, (m, w, k) => `${w} <kbd class="hk">${k}</kbd>`)   // "order it with 0", "ask for 9"
     + (open > 0 ? '</span>' : '');
 }
 // A discovery's tag: what kind of find, in its role's colour. The text after the tag starts with a capital.
