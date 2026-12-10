@@ -642,7 +642,7 @@
     <div id="legendBox" class="later" data-reveal="dig"><div id="legend" class="small"></div></div>   <!-- the map's key, printed in the shaft cam's own frame under the picture (2026-11-27) -->
     <div id="start" class="overlay"><div class="plate">
       <div class="wa"><div class="w">ASS<i>2</i>ROID</div><div class="sub"><span>Ex Profundo</span></div></div>
-      <div class="ver">Version 1.0</div>
+      <div class="ver">Version 1.0.1</div>
       <div class="keys"><span class="cel"><svg class="lamp" viewBox="0 0 24 16" role="img" aria-label="Check engine light"><title>Check engine light</title><path d="M9 1H15V3H13V5H17L19 7H21V5H23V13H21V11H19V14H9L6 11H4V13H2V7H4V9H6V5H11V3H9Z"/></svg></span><ol class="steps"><li>Check engine light.</li><li>Ignore that it is on.</li><li>See step 1.</li></ol>
       <span><kbd class="k ar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10 6H2.5M5.5 3L2.5 6l3 3"/></svg></kbd><kbd class="k ar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v7.5M3 6.5l3 3 3-3"/></svg></kbd><kbd class="k ar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h7.5M6.5 3l3 3-3 3"/></svg></kbd></span><span>Move and dig (or WASD)</span><span><kbd class="k">1–4</kbd></span><span>Shake, then drink Milk+</span>
         <span><kbd class="k">R</kbd><kbd class="k">T</kbd><kbd class="k">V</kbd></span><span>Radio, tape, volume</span><span><kbd class="k">Space</kbd></span><span>Pause</span></div>
@@ -2731,7 +2731,7 @@ function update(dt) {
 function draw() {
   const L = layer();
   if (rockFor !== g) buildRock();                            // a new layer: draw its rock once
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';   // a clean canvas every frame (2026-12-10)
+  if (ctx === gameCtx) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }   // a clean canvas every frame (2026-12-10), the game's own only: the Drift draws the falling shaft through here, inside its own scale, slide and fade
   ctx.fillStyle = COL.air; ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.save();
   ctx.translate(0, -cam * T);
@@ -3037,7 +3037,7 @@ function radioHud() {
   const line = !sound.on ? 'Radio off · <em>Press R to tune in</em>' : song.ad ? esc(song.title) : song.jingle ? (song.title && song.title !== st.name ? `${esc(st.name)} <em>· “${esc(song.title)}”</em>` : esc(st.name)) : `♪ ${esc(song.title)}${tag ? ` <em>· ${esc(tag)}</em>` : ''}`;   // the song and its tagline; the band says the station (2026-11-24)
   const tk = $('radioTicker'), box = tk.parentElement;
   if (tk.dataset.h !== line) { tk.dataset.h = line; tk.innerHTML = line; box.classList.add('roll'); }
-  if (tk.dataset.w !== String(box.offsetWidth) + '|' + line) { tk.dataset.w = box.offsetWidth + '|' + line; tk.style.setProperty('--dur', Math.max(8, tk.offsetWidth / 40).toFixed(1) + 's'); }   // about 40 px a second over the whole run, however wide the radio is (2026-11-27: it raced in the Drift)   // always rolls, about 40 px a second (the user, 2026-11-24)
+  if (tk.dataset.l !== line || Math.abs(box.offsetWidth - (+tk.dataset.bw || 0)) > 120) { tk.dataset.l = line; tk.dataset.bw = box.offsetWidth; tk.style.setProperty('--dur', Math.max(8, tk.offsetWidth / 40).toFixed(1) + 's'); }   // the speed set again only for a new line or a much wider radio (2026-12-10: re-set on every frame of a small widening, the line jumped about)   // about 40 px a second over the whole run, however wide the radio is (2026-11-27: it raced in the Drift)   // always rolls, about 40 px a second (the user, 2026-11-24)
   const on = sound.on ? n.key : 'off', noPower = !!(s && running && s.drill <= 0);
   const band = $('rBand'), at = { pump: 17, disco: 50, void: 83, oddity: 99, off: 3 }, k = on === 'tape' ? radio.last : on;
   if (radioHud.prev !== undefined && radioHud.prev !== on && on !== 'off' && on !== 'tape' && on !== 'oddity') tuneStatic();   // a new station: static while the needle sweeps
