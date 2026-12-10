@@ -1271,11 +1271,11 @@ const FIND = {
   graffiti4: (c, x, y) => { plate(c, x, y, COL.steel); spray(c, x, y, COL.concrete, c => {   // a second tag: a crown over a wavy underline, a drip: Doppio+'s "DUO DI WHEY…"
       c.moveTo(10, 21); c.lineTo(12.5, 12); c.lineTo(16.5, 18); c.lineTo(20, 9.5); c.lineTo(23.5, 18); c.lineTo(27.5, 12); c.lineTo(30, 21); c.lineTo(10, 21);
       c.moveTo(9, 26.5); c.quadraticCurveTo(14.5, 23, 20, 26.5); c.quadraticCurveTo(25.5, 30, 31, 26); c.moveTo(16.5, 21); c.lineTo(16.5, 24); }, [[16.5, 25, 1.2], [31.5, 24, 1.3]]); },
-  graffiti3: (c, x, y) => { plate(c, x, y, COL.steel); spray(c, x, y, COL.concrete, c => {   // a heart, street style: angular, an arrow shot through, the drip off the left lobe: Doppio+'s "…UNA DI POWDER." (playtest 2026-12-10: the round one had a stub on its point)
-      c.moveTo(19, 29.3); c.lineTo(10.4, 20.6); c.lineTo(11.1, 15.4); c.lineTo(14.9, 13.1); c.lineTo(19, 16.9); c.lineTo(23.1, 13.1); c.lineTo(26.9, 15.4); c.lineTo(27.6, 20.6); c.lineTo(19, 29.3);
-      c.moveTo(8.5, 28.8); c.lineTo(32, 9.2); c.moveTo(28.6, 9.5); c.lineTo(32, 9.2); c.lineTo(31.6, 12.6);
-      c.moveTo(8.5, 28.8); c.lineTo(8.1, 25.8); c.moveTo(8.5, 28.8); c.lineTo(11.5, 29.1);
-      c.moveTo(11, 21.4); c.lineTo(11, 25); }, [[11, 25.9, 1.1], [27, 24.5, 1]]); },   // small, the arrow inside the tile and its head clear of the lobe (playtest 2026-12-10)
+  graffiti3: (c, x, y) => { plate(c, x, y, COL.steel); spray(c, x, y, COL.concrete, c => {   // a smiley, sprayed: both eyes X, a grin, a drip off its chin: Doppio+'s "…UNA DI POWDER." (playtest 2026-12-10: was a heart)
+      c.moveTo(29, 20); c.arc(20, 20, 9, 0, Math.PI * 2);
+      c.moveTo(14.6, 15.4); c.lineTo(17.6, 18.4); c.moveTo(17.6, 15.4); c.lineTo(14.6, 18.4); c.moveTo(22.4, 15.4); c.lineTo(25.4, 18.4); c.moveTo(25.4, 15.4); c.lineTo(22.4, 18.4);
+      c.moveTo(14.2, 22.4); c.quadraticCurveTo(20, 28.2, 25.8, 22.4);
+      c.moveTo(16, 28.1); c.lineTo(16, 31.5); }, [[16, 32.4, 1.2]]); },
   graffiti2: (c, x, y) => { plate(c, x, y, COL.steel); const pts = [0, 1, 2, 3, 4, 5].map(k => { const a = (-90 + 144 * k) * Math.PI / 180; return [20 + 10.5 * Math.cos(a), 20 + 10.5 * Math.sin(a)]; });   // a star, scrawled, dripping
     spray(c, x, y, COL.concrete, c => { c.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < 6; k++) c.lineTo(pts[k][0], pts[k][1]); c.lineTo(pts[1][0] + 2, pts[1][1] + 1.5);
       c.moveTo(pts[2][0], pts[2][1]); c.lineTo(pts[2][0], pts[2][1] + 4); c.moveTo(pts[3][0], pts[3][1]); c.lineTo(pts[3][0], pts[3][1] + 2.5); }, [[pts[2][0], pts[2][1] + 5, 1.2], [pts[3][0], pts[3][1] + 3.5, 1.1]]); },
@@ -1750,7 +1750,7 @@ const CLUE_FOUND = {
   chrome: 'Scratched into the rock: “…AND CHROME.” The rest is scraped away.',
   crack:  'Scratched into the rock: “CRACK AND…” The rest runs under the Näsa chrome.',
   doppioWhey:   'Scratched into the rock: “DUO DI WHEY…” The rest is scraped away.',   // the user's line, in the Italian of Disco Gravitas
-  doppioPowder: 'Scratched into the rock: “…UNA DI POWDER.” Someone drew a heart.',
+  doppioPowder: 'Scratched into the rock: “…UNA DI POWDER.” Someone drew a smiley.',
 };
 function secretCard(key) {
   const S = SECRET[key], found = key === 'candy' ? s.candyFound : s.jizzFound;
