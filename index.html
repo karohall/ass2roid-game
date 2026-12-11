@@ -642,7 +642,7 @@
     <div id="legendBox" class="later" data-reveal="dig"><div id="legend" class="small"></div></div>   <!-- the map's key, printed in the shaft cam's own frame under the picture (2026-11-27) -->
     <div id="start" class="overlay"><div class="plate">
       <div class="wa"><div class="w">ASS<i>2</i>ROID</div><div class="sub"><span>Ex Profundo</span></div></div>
-      <div class="ver">Version 1.0.1</div>
+      <div class="ver">Version 1.0.2</div>
       <div class="keys"><span class="cel"><svg class="lamp" viewBox="0 0 24 16" role="img" aria-label="Check engine light"><title>Check engine light</title><path d="M9 1H15V3H13V5H17L19 7H21V5H23V13H21V11H19V14H9L6 11H4V13H2V7H4V9H6V5H11V3H9Z"/></svg></span><ol class="steps"><li>Check engine light.</li><li>Ignore that it is on.</li><li>See step 1.</li></ol>
       <span><kbd class="k ar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10 6H2.5M5.5 3L2.5 6l3 3"/></svg></kbd><kbd class="k ar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v7.5M3 6.5l3 3 3-3"/></svg></kbd><kbd class="k ar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h7.5M6.5 3l3 3-3 3"/></svg></kbd></span><span>Move and dig (or WASD)</span><span><kbd class="k">1–4</kbd></span><span>Shake, then drink Milk+</span>
         <span><kbd class="k">R</kbd><kbd class="k">T</kbd><kbd class="k">V</kbd></span><span>Radio, tape, volume</span><span><kbd class="k">Space</kbd></span><span>Pause</span></div>
@@ -824,12 +824,12 @@ const CONFIG = {
   ending:  { countMs: 1800 },     // the end screen's stats count up over this long
   // Stillness overload: Calm on top of Stillness. The Drift lasts as long as Stella's Show (3:13; was The You Show, 4:16), shot by shot
   // against the song (storyboard in RADIO.md). Sections in seconds into the song; durationMs only if the song can't play.
-  drift:   { nudge: 6, lead: 17, durationMs: 211000, sections: { verse1: 41, pre: 67, verse2: 89, glitter: 117, chorus: 115, bridge: 141, outro: 167 } },   // outro (the sunrise) from 2:30 in the song (2026-11-18)   // 2026-11-18: Stella's Show starts after a quiet lead of 17 s (the window full width); sections in drift time = song time + 17 (song: verse1 0:24, pre 0:50, verse2 1:12, chorus 1:38, bridge 2:04, outro 2:40)
+  drift:   { nudge: 6, lead: 13, songFadeMs: 5000, durationMs: 207000, sections: { verse1: 37, pre: 63, verse2: 85, glitter: 113, chorus: 111, bridge: 137, outro: 163 } },   // 2026-12-11: the song comes in 4 s earlier (lead 17 → 13) and rises over 5 s, full just after the passage; the song-timed sections moved with it   // outro (the sunrise) from 2:30 in the song (2026-11-18)   // 2026-11-18: Stella's Show starts after a quiet lead of 17 s (the window full width); sections in drift time = song time + 17 (song: verse1 0:24, pre 0:50, verse2 1:12, chorus 1:38, bridge 2:04, outro 2:40)
   nasa:    { showMs: 5000, everyMs: 20000 },   // the Näsa pop-up: how long it stays, and at most how often
   chrome:  { stacks: 2, meltHeat: 6, riskFrom: 3, blowChance: 0.2, coolPerSec: 0.6, throwRows: 3, heatEveryMs: 500 },   // a hit heats it at most every 0.5 s   // Frenzy + stacked Strength heats a slab: 6 hits melt it; from heat 3 each hit may blow you up instead
   radio:   { // xfadeMs: songs cross-fade over 1.5 s; cutMs: a hard cut (broken drill, Candygirl) still fades over 0.15 s, so it never clicks;
              // duckDownMs/duckUpMs: the music dips under a DJ in 0.4 s and comes back over 1.5 s; djLead: the dip starts 0.4 s before the voice
-             voices: false, jingleChance: 0.35, adChance: 0.18, pumpDigSpeed: 0.9, discoShake: 0.65,   /* one perk a station: Disco Gravitas no longer calms the meter (2026-11-24) */   /* voices: the DJs, off since 2026-11-17 (the user: they are cringe; the sound effects stay) */ songMs: 150000, volume: 0.7, fadeMs: 600, xfadeMs: 1500, cutMs: 150, duckDownMs: 400, duckUpMs: 1500, djLead: 400, duck: 0.35, joinBy: 0.75, rareChance: 0.2, djChance: 0.33, djSecret: 0.15, djDuck: 0.6, djLevel: 0.75,
+             endFadeMs: 3000, voices: false, jingleChance: 0.35, adChance: 0.18, pumpDigSpeed: 0.9, discoShake: 0.65,   /* one perk a station: Disco Gravitas no longer calms the meter (2026-11-24) */   /* voices: the DJs, off since 2026-11-17 (the user: they are cringe; the sound effects stay) */ songMs: 150000, volume: 0.7, fadeMs: 600, xfadeMs: 1500, cutMs: 150, duckDownMs: 400, duckUpMs: 1500, djLead: 400, duck: 0.35, joinBy: 0.75, rareChance: 0.2, djChance: 0.33, djSecret: 0.15, djDuck: 0.6, djLevel: 0.75,
              states: { normal: { rate: 1, lowpass: 20000, highpass: 10, drive: 0 }, still: { rate: 0.88, lowpass: 650, highpass: 10, drive: 0 }, frenzy: { rate: 1.08, lowpass: 20000, highpass: 220, drive: 0.35 } } },   // Frenzy and Stillness change the sound, not the station   // the voices sit lower and the music ducks less (to 60%)   // the DJ (Coach Rocky, the Broadcaster) talks in 1 break in 3; 15% of those, the secret; the music ducks to 35% under him   // a station's rare song (Candygirl on the Pump Zone) plays instead 1 time in 5   // switching station joins a random song somewhere in its first 75%   // volume 0–1; cross-fades take 0.6 s; behind a menu the radio ducks to 35%   // Pump Zone digs ~10% faster; Disco Gravitas calms the meter 50% faster
   start:   { whey: 2 },           // starter ration: the game opens with the player shaking their first Strength
   loadingMs: 4000,                // loading screen bar; then it waits for a key
@@ -956,7 +956,7 @@ function radioKey(k) {
 // leaves only the tape. Frenzy and Stillness don't switch the station: they change how it sounds (stateSound).
 function radioNow() {
   if (s && s.over) return { key: 'tape', song: 0, note: 'The shift is over. The rover plays its own tape.' };   // the end screen: Testarocca, from the top
-  if (s && s.drift) return performance.now() - s.drift.t0 < CONFIG.drift.lead * 1000 ? { key: 'oddity', song: 0, hush: true, fadeMs: 3000 } : { key: 'oddity', song: 0, fadeMs: 300 };   // a quiet lead (the mining song fades over 3 s), then Stella's Show from the top
+  if (s && s.drift) return performance.now() - s.drift.t0 < CONFIG.drift.lead * 1000 ? { key: 'oddity', song: 0, hush: true, fadeMs: 3000 } : { key: 'oddity', song: 0, fadeMs: CONFIG.drift.songFadeMs };   // a quiet lead (the mining song fades over 3 s), then Stella's Show from the top
   if (s && s.drill <= 0) return { key: 'tape', cut: true, note: 'Recovery brings it back.' }   /* the NO POWER lamp beside it says what happened (2026-11-26) */;   // a hard cut: the power is gone
   if (s && jizz() && CONFIG.jizz.song) return { key: 'disco', song: 0, track: CONFIG.jizz.song, cut: true, note: 'Doppio+. Doubles, darling.' };   // once the song is unlocked
   if (s && candy()) return { key: 'pump', song: 0, track: CANDY_SONG, cut: true, note: 'Candygirl. ↑ runs you up the tunnel.' };   // the drink plays its song, from the top, as long as it lasts
@@ -1141,21 +1141,26 @@ function soundTick(dt) {
   dj.volume = menuK;
   stateSound();
   const level = CONFIG.radio.volume * menuK * (djTalking() ? CONFIG.radio.djDuck : 1);                    // the music ducks under the DJ
+  // A track near its end hands over to the next while it still plays, and the two fade across: no stop, no silence while the next one loads (2026-12-11)
+  if (sound.on && want && want === sound.file && !(s && s.drift) && n.song === undefined && !player.paused && isFinite(player.duration) && player.duration > 0 && radio.xfFrom !== player.src) {
+    const lead = Math.min(CONFIG.radio.endFadeMs / 1000, player.duration / 4);
+    if (player.duration - player.currentTime < lead) { radio.xfFrom = player.src; sound.endFade = lead * 1000; songEnded(); return soundTick(0); }
+  }
   if (want !== sound.file) {                                                  // a new song: the live deck fades out as the other fades in
-    const R = CONFIG.radio, ms = n.fadeMs || (n.cut ? R.cutMs : R.xfadeMs);   // a hard cut is a very quick cross-fade; the Drift sets its own
+    const R = CONFIG.radio, ms = sound.endFade || n.fadeMs || (n.cut ? R.cutMs : R.xfadeMs); sound.endFade = 0; radio.xfFrom = null;   // a hard cut is a very quick cross-fade; the Drift sets its own
     if (outgoing) outgoing.pause();
-    if (sound.file) { outgoing = player; sound.out = sound.vol; sound.outMs = ms; } else outgoing = null;
+    if (sound.file) { outgoing = player; sound.out = sound.outFrom = sound.vol; sound.outMs = ms; } else outgoing = null;
     player = decks.find(d => d !== outgoing && d !== player) || decks.find(d => d !== player);
     sound.file = want; sound.vol = 0; sound.inMs = ms; sound.rising = true;
     if (want) loadSong(want); else player.pause();
   }
   // The live deck: up to its level (at the cross-fade's pace while it comes in), then following the ducking.
   const R = CONFIG.radio, target = want ? level : 0;
-  if (sound.vol < target) { sound.vol = Math.min(target, sound.vol + dt / (sound.rising ? sound.inMs : R.duckUpMs) * CONFIG.radio.volume); if (sound.vol >= target) sound.rising = false; }
+  if (sound.vol < target) { sound.vol = Math.min(target, sound.vol + dt / (sound.rising ? sound.inMs : R.duckUpMs) * (sound.rising ? Math.max(target, .05) : CONFIG.radio.volume));   /* a fade lasts as long as it says at any volume (2026-12-11: at soft it was over in 40% of the time) */ if (sound.vol >= target) sound.rising = false; }
   else sound.vol = Math.max(target, sound.vol - dt / R.duckDownMs * CONFIG.radio.volume);
   player.volume = Math.min(1, sound.vol);
   if (outgoing) {                                                             // the other deck fades away, then stops
-    sound.out = Math.max(0, sound.out - dt / sound.outMs * CONFIG.radio.volume);
+    sound.out = Math.max(0, sound.out - dt / sound.outMs * Math.max(sound.outFrom || 0, .05));
     outgoing.volume = Math.min(1, sound.out);
     if (sound.out === 0) { outgoing.pause(); outgoing = null; }
   }
@@ -2260,12 +2265,13 @@ const DRIFT_NEB = [['#2b5a9c', '#1d7d74', '#c98d63'], ['#4a2a86', '#8e1424', '#2
 [() => driftPre.worm = WC.blob(130, ['#2f6fb8', '#1f8a80', '#8fc3e8', '#e8b48f'], Math.random),
  () => driftPre.burst = WC.burst(170, ['#c2453f', '#f0b48c', '#7b4fb8', '#8f2a3c'], Math.random),
  () => driftPre.dawn = WC.dawn(1000, 520, Math.random),
+ () => { const c = document.createElement('canvas'); c.width = 1400; c.height = 180; c.getContext('2d').drawImage(WC.ribbon(700, 90, Math.random), 0, 0, 1400, 180); driftPre.ribbon = c; },   // 2026-12-11: painted in the Drift, the first aurora froze it for 0.4 s at 5.6 s
  () => driftPre.striped = WC.planet(78, '#1f3f8c', '#e8f2ff', ['#ffffff', '#5f95d8', '#0f3478', '#dbe9ff', '#2f5fb0'], Math.random, { tilt: .12 }),
  ...DRIFT_NEB.map((cols, i) => () => { const r = (90 + Math.random() * 120) * 1.25, c = document.createElement('canvas'); c.width = c.height = Math.ceil(r * 2.8);
    c.getContext('2d').drawImage(WC.blob(r / 2, cols, Math.random), 0, 0, c.width, c.height); (driftPre.nebulae = driftPre.nebulae || [])[i] = { r, img: c }; }),
 ].forEach((job, i) => setTimeout(() => { try { job(); } catch (e) {} }, 2700 + i * 300));
 // Once everything is painted, each image drawn once, tiny, on the hidden sky: the graphics card has them all before the Drift needs them.
-setTimeout(() => { try { const imgs = [skyWash, driftPre.worm, driftPre.burst, driftPre.dawn, driftPre.striped, driftPre.dot, driftPre.flare, driftPre.rays, ...(driftPre.stars || []), ...(driftPre.nebulae || []).map(n => n.img), ...Object.values(driftCache)].filter(Boolean);
+setTimeout(() => { try { const imgs = [skyWash, driftPre.worm, driftPre.burst, driftPre.dawn, driftPre.ribbon, driftPre.striped, driftPre.dot, driftPre.flare, driftPre.rays, ...(driftPre.stars || []), ...(driftPre.nebulae || []).map(n => n.img), ...Object.values(driftCache)].filter(Boolean);
   skyCtx.save(); imgs.forEach(im => skyCtx.drawImage(im, 0, 0, 1, 1)); skyCtx.restore(); skyCtx.clearRect(0, 0, 4, 4); } catch (e) {} }, 6200);
 function startDrift() {
   running = false; held = null; pendingTap = null;
@@ -2310,7 +2316,7 @@ function startDrift() {
       { x: W0 * 1.1, y: H0 * .5, at: SC.bridge - 10, img: driftThing('ringpink'), par: .12 },  // rose and slate rings
       { x: W0 * .95, y: H0 * .7, at: SC.bridge + 4, img: driftThing('ringsand'), par: .14 },  // sandy bands and rings, large (round 23)
     ];
-    d.ribbons = [{ img: lazy(1400, 180, () => WC.ribbon(700, 90, R)), from: 22, to: 60, y: 10 }, { img: lazy(1400, 180, () => WC.ribbon(700, 90, R)), from: SC.pre + 16, to: SC.chorus + 6, y: H0 * .5 }];   // round 9: one soon after the wormhole, one later, lower
+    d.ribbons = [{ img: driftPre.ribbon || lazy(1400, 180, () => WC.ribbon(700, 90, R)), from: 22, to: 60, y: 10 }, { img: lazy(1400, 180, () => WC.ribbon(700, 90, R)), from: SC.pre + 16, to: SC.chorus + 6, y: H0 * .5 }];   // round 9: one soon after the wormhole, one later, lower
     d.cluster = Array.from({ length: 46 }, () => { const a = R() * 6.3, rr = Math.pow(R(), 1.6) * 46; return [W0 * .08 + Math.cos(a) * rr, H0 * .3 + Math.sin(a) * rr * .8, R() * 6.3, .5 + R()]; });
     setTimeout(() => { if (s.drift === d) { d.wash = skyWash || WC.sky(1000, 880, R); d.washAt = performance.now(); } }, 4300);   // painted once the shaft has fallen away (2026-11-18: painting it during the fall made it stutter)   // the sky painted off the first frame (it took .3 s)
     d.dot = driftPre.dot || WC.sprite(10, false); d.flare = driftPre.flare || WC.sprite(46, true); const starPick = (driftPre.stars || []).slice().sort(() => R() - .5);
