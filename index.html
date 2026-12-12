@@ -100,7 +100,7 @@
   .rst { position:absolute; top:9px; transform:translateX(-50%); font:700 12px/1 var(--f-title); letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; color:rgba(var(--fluo-rgb),.36); transition:color .4s, text-shadow .4s; }
   .rst.on { color:var(--fluo); text-shadow:0 0 6px rgba(var(--fluo-rgb),.85); }
   .rneedle { position:absolute; top:22px; bottom:3px; left:var(--x, 3%); width:2px; margin-left:-1px; background:#ff5a3c; box-shadow:0 0 6px rgba(255,90,60,.8); transition:left .7s cubic-bezier(.4,1.3,.5,1); }   /* it sweeps when you tune */
-  .rband.off { filter:brightness(.35) saturate(.4); } .rband.tape { filter:brightness(.55) saturate(.6); }   /* off: dark; tape: the band rests */
+  .rband.off { filter:brightness(.35) saturate(.4); } .rband.ontape { filter:brightness(.55) saturate(.6); }   /* off: dark; tape: the band rests */
   .rband.tuning { animation:tuning .45s steps(9) 1; } .rband.tuning .rst { animation:tunejit .45s steps(9) 1; }   /* the signal breaks up while the needle sweeps */
   @keyframes tuning { 0% { filter:brightness(1.6); } 20% { filter:brightness(.4); } 40% { filter:brightness(1.3); } 60% { filter:brightness(.6); } 80% { filter:brightness(1.15); } 100% { filter:none; } }
   @keyframes tunejit { 0%, 100% { transform:translateX(-50%); } 25% { transform:translateX(calc(-50% + 1.5px)); } 50% { transform:translateX(calc(-50% - 1px)); } 75% { transform:translateX(calc(-50% + .5px)); } }
@@ -642,7 +642,7 @@
     <div id="legendBox" class="later" data-reveal="dig"><div id="legend" class="small"></div></div>   <!-- the map's key, printed in the shaft cam's own frame under the picture (2026-11-27) -->
     <div id="start" class="overlay"><div class="plate">
       <div class="wa"><div class="w">ASS<i>2</i>ROID</div><div class="sub"><span>Ex Profundo</span></div></div>
-      <div class="ver">Version 1.0.2</div>
+      <div class="ver">Version 1.0.3</div>
       <div class="keys"><span class="cel"><svg class="lamp" viewBox="0 0 24 16" role="img" aria-label="Check engine light"><title>Check engine light</title><path d="M9 1H15V3H13V5H17L19 7H21V5H23V13H21V11H19V14H9L6 11H4V13H2V7H4V9H6V5H11V3H9Z"/></svg></span><ol class="steps"><li>Check engine light.</li><li>Ignore that it is on.</li><li>See step 1.</li></ol>
       <span><kbd class="k ar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10 6H2.5M5.5 3L2.5 6l3 3"/></svg></kbd><kbd class="k ar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v7.5M3 6.5l3 3 3-3"/></svg></kbd><kbd class="k ar"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h7.5M6.5 3l3 3-3 3"/></svg></kbd></span><span>Move and dig (or WASD)</span><span><kbd class="k">1–4</kbd></span><span>Shake, then drink Milk+</span>
         <span><kbd class="k">R</kbd><kbd class="k">T</kbd><kbd class="k">V</kbd></span><span>Radio, tape, volume</span><span><kbd class="k">Space</kbd></span><span>Pause</span></div>
@@ -3048,7 +3048,7 @@ function radioHud() {
   const band = $('rBand'), at = { pump: 17, disco: 50, void: 83, oddity: 99, off: 3 }, k = on === 'tape' ? radio.last : on;
   if (radioHud.prev !== undefined && radioHud.prev !== on && on !== 'off' && on !== 'tape' && on !== 'oddity') tuneStatic();   // a new station: static while the needle sweeps
   radioHud.prev = on;
-  band.classList.toggle('off', on === 'off'); band.classList.toggle('tape', on === 'tape');
+  band.classList.toggle('off', on === 'off'); band.classList.toggle('ontape', on === 'tape');   /* not 'tape': that is the end screen's receipt, and the band took its width (2026-12-12) */
   band.style.setProperty('--x', (at[k] ?? 3) + '%'); $('rNeedle').style.left = (at[k] ?? 3) + '%';
   band.querySelectorAll('.rst').forEach(e => e.classList.toggle('on', e.dataset.k === on));
   const lamp = (l, cls) => { const e = document.querySelector(`.rlamps [data-l="${l}"]`); for (const c of ['warn', 'half', 'white']) e.classList.toggle(c, c === cls); };
